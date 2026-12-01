@@ -23,14 +23,14 @@
     Data::Data( int dia, int mes, int ano ) : dia(0), mes(0), ano(0)
     {
 
-        if ( dataValida(dia, mes, ano))
-        {
+        if ( dataValida(dia, mes, ano))   /*  Foi usado a função dataValida dentro do construtor   */
+        {                                 /*  pra evitar que datas invalidas sejam setadas.   */
             setData(dia, mes, ano);
         }
 
     }
 
-// Destrutor
+// Destrutor    
 
     Data::~Data()
     {
@@ -112,16 +112,16 @@ bool Data::dataValida()
     int mes = this->mes;
     int ano = this->ano;
 
-    if (mes < 1 || mes > 12)
+    if ( mes < 1 || mes > 12 )
         return false;
 
-    if (dia < 1)
+    if ( dia < 1 )
         return false;
 
-    if (dia > diaMes(mes, ano))
-        return false;
+    if ( dia > diaMes(mes, ano) ) /*  Aqui diaMes é chamado pra confirmar se dia inserido  */
+        return false;             /*  esta dentro do escopo dos dias do mês informado   */  
 
-    if (dia == 29 && mes == 2 && !eBisexto(ano))
+    if ( dia == 29 && mes == 2 && !eBisexto(ano) )
         return false;
 
     return true;
@@ -149,9 +149,9 @@ bool Data::dataValida(int dia, int mes, int ano)
     };
 
     if (eBisexto(ano))
-        diasM[1] = 29;
+        diasM[1] = 29;  /*  1 se refere a Fevereiro.   */
 
-    if (dia > diasM[mes - 1])
+    if (dia > diasM[mes - 1]) 
         {
             std::cout << "\nERRO: Dia informado maior que o numero de dias no mês." << std::endl;
             return false;
@@ -160,9 +160,9 @@ bool Data::dataValida(int dia, int mes, int ano)
     return true;
 }
 
-bool Data::dataEstaDefinida() const // informa se a Data foi inciada.
-{
-        return mes != 0;
+bool Data::dataEstaDefinida() const  
+{                                    /*  Criada pra verificar se a data foi definido pelo     */
+        return mes != 0;             /*  usuario ou se ta usando o construtor padrão. (0/0/0) */
 
 }
 
@@ -170,8 +170,8 @@ bool Data::dataEstaDefinida() const // informa se a Data foi inciada.
 std::string Data::mesExtenso()
 {
 
-
-    static const std::string mes[12] {
+    static const std::string mes[12] 
+                        {
                             "Janeiro", "Fevereiro", "Março",
                             "Abril",   "Maio",      "Junho", 
                             "Julho",   "Agosto",    "Setembro", 
@@ -199,7 +199,7 @@ int Data::diaMes(int mes, int ano)
         31, 30, 31
     };
 
-    int mesAlvo = diasM[mes - 1];
+    int mesAlvo = diasM[mes - 1];  /*  subtraido 1 para corrigir o indice do vetor  */
 
     if (eBisexto(ano) && mes == 2)
     {
@@ -219,10 +219,10 @@ void Data::escreveData()
     do 
     {
 
-        std::cout << "Entre com a data no formato [dd/mm/aaaa]: ";
+        std::cout << "Data de Nascimento - [dd/mm/aaaa]: ";
         std::cin.getline(texto, 50);
 
-        if ( formataData(texto, formatado) && textToNum(formatado) )
+        if ( formataData(texto, formatado) && textToNum(formatado) ) /*  Funções usadas para formatar e depois converter de texto para numero */
         {
             valido = true;
         }
@@ -251,7 +251,7 @@ void Data::imprimeData()
 
 // Funções complementares
 
-bool Data::eBisexto( int ano )
+bool Data::eBisexto( int ano )  /*  Verifica se um ano é bisexto ou nao   */
 {
     bool bisexto = false;
 

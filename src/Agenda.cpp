@@ -13,9 +13,7 @@
 Agenda::Agenda()
 {
 
-    this->quantidade = 0;
-
-    for ( int i = 0; i < quantidade; i++ )
+    for ( int i = 0; i < quantidadeDePessoas; i++ )
     {
         pessoas[i] = nullptr;
     }
@@ -24,7 +22,7 @@ Agenda::Agenda()
 
 Agenda::~Agenda()
 {
-    for (int i = 0; i < quantidade; i++)
+    for (int i = 0; i < quantidadeDePessoas; i++)
     {
         delete pessoas[i];
     }
@@ -35,15 +33,19 @@ Agenda::~Agenda()
 
 void Agenda::menu()
 {
+    
 
    int x;
     
     do 
     {
         std::cout << std::endl;
+        std::cout << "\t=-=-=-= Menu. =-=-=-=" << std::endl;
+
+        std::cout << std::endl;
         std::cout << "0 - Sair do programa." << std::endl;
         std::cout << "1 - Cadastrar uma pessoa." << std::endl;
-        std::cout << "2 - Listar todas as pessoas." << std::endl;
+        std::cout << "2 - Listar pessoas cadastradas." << std::endl;
         std::cout << "3 - Listar aniversariantes do mês." << std::endl;
         std::cout << "4 - Pesquisar por nome." << std::endl;
         std::cout << "5 - Pesquisar por CPF." << std::endl;
@@ -55,7 +57,7 @@ void Agenda::menu()
         std::cin >> x;
         std::cout << std::endl;
 
-        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        std::cin.ignore(1000, '\n');
 
         switch(x)
         {
@@ -65,11 +67,12 @@ void Agenda::menu()
             case 4: Agenda::pesquisaNome(); break;
             case 5: Agenda::pesquisaCPF(); break;
             case 6: Agenda::excluirPessoa(); break;
-            // case 7: Agenda::apagarTodasPessoas(); break;
+            case 7: Agenda::apagarTodasPessoas(); break;
             case 0: break;
 
             default: 
                 std::cout <<"Valor diferente das opcoes [0,7] - " << x << "."<< std::endl;
+                getchar();
         }
 
     }while ( x != 0 );
@@ -80,29 +83,48 @@ void Agenda::menu()
 bool Agenda::cadastraPessoa()
 {
 
-    if ( quantidade >= MAX_P_PESSOAS )
+    std::cout << "\t=-=-=-= Cadastro de pessoas. =-=-=-=\n" << std::endl;
+
+    if ( quantidadeDePessoas >= MAX_P_PESSOAS )
     {
         std::cout << "Numero maximo de pessoas ja cadastrado." << std::endl; 
         return false;
     }
 
-    Pessoa *p = new Pessoa();
+
+    int tipo = lerTipo();
+    if ( tipo == 0 ) return false; 
+
+
+    Pessoa *p = nullptr;
+
+    if ( tipo == 1 )
+    {
+        p = new Professor();
+    }
+    if ( tipo == 2 )
+    {
+       p = new Aluno();
+    }
+
+
     p->escrevePessoa();
 
-    pessoas[quantidade] = p;
-    quantidade++;
+    pessoas[quantidadeDePessoas] = p;
+    quantidadeDePessoas++;
     return true;
 }
 
 void Agenda::pessoasCadastradas()
 {
-    if ( quantidade == 0 )
+
+    if ( quantidadeDePessoas == 0 )
     {
         std::cout << "Nenhuma pessoa cadastrada." << std::endl;
         return;
     }
 
-    for ( int i = 0; i < quantidade; i++ )
+    for ( int i = 0; i < quantidadeDePessoas; i++ )
     {
         printf("[%d] - ", i+1);
         pessoas[i]->ImprimeNome();
@@ -116,25 +138,62 @@ void Agenda::pessoasCadastradas()
 void Agenda::listarPessoas()
 {
 
-    if ( quantidade == 0 )
+    std::cout << "\t=-=-=-= Listagem de pessoas. =-=-=-=\n" << std::endl;
+
+    if ( quantidadeDePessoas == 0 )
     {
         std::cout << "Nenhuma pessoa cadastrada." << std::endl;
         return;
     }
 
-    for ( int i = 0; i < quantidade; i++)
+    int tipo = Agenda::lerTipo();
+    bool achou = false;
+
+    if ( tipo == 0 )
     {
-        pessoas[i]->ImprimePessoa();
+        return;
     }
 
-    std::cout << "Aperte ENTER para terminar...";
+    if ( tipo == TIPO_PROFESSOR )
+    {
+        std::cout << "\n\tProfessores: " << std::endl;
+    }
+    if ( tipo == TIPO_ALUNO )
+    {
+        std::cout << "\n\tAlunos: " << std::endl;
+    }
+
+    for ( int i = 0; i < quantidadeDePessoas; i++)
+    {
+        if ( pessoas[i]->getTipo() == tipo )
+        {
+            pessoas[i]->ImprimePessoa();
+            achou = true;
+        }
+    }
+
+    if ( !achou )
+    {
+        if ( tipo == TIPO_PROFESSOR )
+        {
+            std::cout << "\nNenhum professor cadastrado." << std::endl;
+        }
+        
+        if ( tipo == TIPO_ALUNO )
+        {
+            std::cout << "\nNenhum aluno cadastrado." << std::endl;
+        }
+    }
+
+    std::cout << "\nAperte ENTER para terminar...";
     getchar();
 }
 
 bool Agenda::listarAniversariantes()
 {
+    std::cout << "\t=-=-=-= Listagem de aniversariantes. =-=-=-=\n" << std::endl;
 
-    if ( quantidade == 0 )
+    if ( quantidadeDePessoas == 0 )
     {
         std::cout << "Nenhuma pessoa cadastrada." << std::endl;
         return false;
@@ -162,7 +221,7 @@ bool Agenda::listarAniversariantes()
     std::cin.ignore(1000, '\n');
 
     bool anivesariantes = false;
-    for ( int i = 0; i < quantidade; i++)
+    for ( int i = 0; i < quantidadeDePessoas; i++)
     {
         if ( pessoas[i]->getNascimento().getMes() == mes )
         {
@@ -176,7 +235,7 @@ bool Agenda::listarAniversariantes()
         std::cout << "\nNão existem aniversariantes cadastrados nesse mês\n" << std::endl;
     }
    
-    std::cout << "Aperte ENTER para terminar...";
+    std::cout << "\nAperte ENTER para terminar...";
     getchar();
 
     return anivesariantes;
@@ -185,7 +244,9 @@ bool Agenda::listarAniversariantes()
  bool Agenda::pesquisaNome()
  {
 
-    if ( quantidade == 0 )
+    std::cout << "\t=-=-=-= Pesquisa por nome. =-=-=-=\n" << std::endl;
+
+    if ( quantidadeDePessoas == 0 )
     {
         std::cout << "Nenhuma pessoa cadastrada." << std::endl;
         return false;
@@ -196,7 +257,7 @@ bool Agenda::listarAniversariantes()
     std::cout << "Nome: ";
     std::getline(std::cin, nome);
 
-    for ( int i = 0; i < quantidade; i++)
+    for ( int i = 0; i < quantidadeDePessoas; i++)
     {
         if ( pessoas[i]->getNome() == nome )
         {
@@ -207,10 +268,10 @@ bool Agenda::listarAniversariantes()
 
     if ( !encontrado )
     {
-        std::cout << "\nNão existem pessoas cadastradas com esse nome\n" << std::endl;
+        std::cout << "\nNão existem pessoas cadastradas com esse nome." << std::endl;
     }
    
-    std::cout << "Aperte ENTER para terminar...";
+    std::cout << "\nAperte ENTER para terminar...";
     getchar();
     return encontrado;
 
@@ -219,7 +280,9 @@ bool Agenda::listarAniversariantes()
  bool Agenda::pesquisaCPF()
  {
 
-    if ( quantidade == 0 )
+    std::cout << "\t=-=-=-= Pesquisa por CPF. =-=-=-=\n" << std::endl;
+
+    if ( quantidadeDePessoas == 0 )
     {
         std::cout << "Nenhuma pessoa cadastrada." << std::endl;
         return false;
@@ -238,7 +301,7 @@ bool Agenda::listarAniversariantes()
         return false;
     }
 
-    for ( int i = 0; i < quantidade; i++)
+    for ( int i = 0; i < quantidadeDePessoas; i++)
     {
 
         if ( pessoas[i]->getCPF() == CPF_FORMATADO )
@@ -248,7 +311,7 @@ bool Agenda::listarAniversariantes()
         } 
     }
 
-    std::cout << "Aperte ENTER para terminar...";
+    std::cout << "\nAperte ENTER para terminar...";
     getchar();
     return encontrado;
 
@@ -256,19 +319,18 @@ bool Agenda::listarAniversariantes()
 
 bool Agenda::excluirPessoa()
 {
-
-
-    if ( quantidade == 0 )
+    std::cout << "\t=-=-=-= Excluir uma pessoa. =-=-=-=\n" << std::endl;
+    
+    if ( quantidadeDePessoas == 0 )
     {
         std::cout << "Nenhuma pessoa cadastrada." << std::endl;
         return false;
     }
 
-    
     pessoasCadastradas();
 
     int indice = 0;
-    std::cout << "\nQual pessoa voce deseja excluir? ";
+    std::cout << "Qual pessoa voce deseja excluir? ";
 
     if ( scanf("%d", &indice) != 1 )
     {
@@ -276,7 +338,7 @@ bool Agenda::excluirPessoa()
         return false;
     }
 
-    if ( indice > quantidade || indice < 1 )
+    if ( indice > quantidadeDePessoas || indice < 1 )
     {
         std::cout << "Indice invalido." << std::endl;
         return false;
@@ -285,103 +347,106 @@ bool Agenda::excluirPessoa()
     
     delete pessoas[indice-1];
 
-    for ( int i = indice - 1; i < quantidade; i++ )
+    for ( int i = indice - 1; i < quantidadeDePessoas; i++ )
     {
         pessoas[i] = pessoas[i+1];
     }
 
-    pessoas[quantidade] = nullptr;
-    quantidade--;
+    pessoas[quantidadeDePessoas] = nullptr;
+    quantidadeDePessoas--;
 
+    std::cout << "Excluido com sucesso." << std::endl;
+
+    std::cin.ignore(1000, '\n');
     std::cout << "Aperte ENTER para terminar...";
     getchar();
     
     return true;
 }
 
-// bool Agenda::apagarTodasPessoas()
-// {
-
-    
-
-// }
-
-
-
-
-// Função extra de debug
-
-int Agenda::carregaArquivo(const std::string &caminho)
+bool Agenda::apagarTodasPessoas()
 {
-    std::ifstream arq(caminho.c_str());
 
-    if (!arq.is_open())
+    std::cout << "\t=-=-=-= Excluir uma pessoa. =-=-=-=\n" << std::endl;
+    
+    if ( quantidadeDePessoas == 0 )
     {
-        std::cout << "Nao foi possivel abrir " << caminho << std::endl;
-        return -1;
+        std::cout << "Nenhuma pessoa cadastrada." << std::endl;
+        return false;
     }
 
-    std::string linha;
-    int cadastradas = 0;
-    int numLinha = 0;
+    pessoasCadastradas();
+    
+    int x;
 
-    while (quantidade < MAX_P_PESSOAS && std::getline(arq, linha))
+    do 
     {
-        numLinha++;
+        std::cout << "Tem certeza que deseja excluir todas pessoas?\n" << std::endl;
+        std::cout << "[1] - Sim\n[2] - Não\n\nOpcao: ";
 
-        if (!linha.empty() && linha.back() == '\r')   // arquivo salvo com CRLF
-            linha.pop_back();
+        std::cin >> x;
 
-        if (!linha.empty())
+        if ( x < 1 || x > 2 )
         {
-            if (cadastraDeLinha(linha))
-                cadastradas++;
-            else
-                std::cout << "Linha " << numLinha << " ignorada: " << linha << std::endl;
+            std::cout << "Opção invalida.\n" << std::endl;
         }
+
+    } while ( x < 1 || x > 2 );
+    
+    if ( x == 2 )
+    {
+        return false;
     }
 
-    if (quantidade >= MAX_P_PESSOAS)
-        std::cout << "Agenda cheia, o resto do arquivo nao foi lido." << std::endl;
+    for ( int i = 0; i < quantidadeDePessoas; i++ )
+    {
+        delete pessoas[i];
+        pessoas[i] = nullptr;
+        quantidadeDePessoas--;
+    }
 
-    return cadastradas;
+    return true;
+
 }
 
-bool Agenda::cadastraDeLinha(const std::string &linha)
+
+// Função complementar
+
+
+int Agenda::lerTipo()
 {
-    int p1 = linha.find(';');
-    int p2 = -1;
+    int tipo = -1;
+    bool valido = false;
 
-    if (p1 != -1)
-        p2 = linha.find(';', p1 + 1);
-
-    if (p1 == -1 || p2 == -1)
-        return false;
-
-    std::string nome    = linha.substr(0, p1);
-    std::string cpfTxt  = linha.substr(p1 + 1, p2 - p1 - 1);
-    std::string dataTxt = linha.substr(p2 + 1);
-
-    std::string cpf;
-    Data d;
-    char formatado[50];
-
-    bool ok = !nome.empty()
-           && Pessoa::formataCPF(cpfTxt, cpf)
-           && d.formataData(dataTxt.c_str(), formatado)
-           && d.textToNum(formatado);
-
-    if (ok)
+    do 
     {
-        Pessoa* p = new Pessoa();
+        printf("[1] - Professor.\n");
+        printf("[2] - Aluno.\n");
+        printf("\n[0] - Sair.\n");
 
-        p->setNome(nome);
-        p->setCPF(cpf);
-        p->setNascimento(d.getDia(), d.getMes(), d.getAno());
+        std::cout << "\nTipo: ";
 
-        pessoas[quantidade] = p;
-        quantidade++;
-    }
+        if ( std::cin >> tipo )
+        {
+            if ( tipo == TIPO_ALUNO || tipo == TIPO_PROFESSOR || tipo == 0 )
+            {
+                valido = true;
+            }
+        }
+        else
+        {
+            std::cin.clear();
+        }
 
-    return ok;
+        std::cin.ignore(1000, '\n'); // limpa o buffer depois do cin.
+
+        if ( !valido )
+        {
+            std::cout << "\nOpção invalida\nEntre com 1, 2 ou 0.\n\n";
+        }
+
+    } while(!valido);
+
+
+    return tipo;
 }

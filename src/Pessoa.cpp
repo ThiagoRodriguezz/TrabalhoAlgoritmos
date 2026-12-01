@@ -1,6 +1,7 @@
 #include "Pessoa.h"
 
-//Dependencias Necessarias
+
+// Dependencias Necessarias
 
 #include <iostream>
 #include <string>
@@ -54,6 +55,11 @@ Data Pessoa::getNascimento() const
     return this->nascimento;
 }
 
+int Pessoa::getTipo() const
+{
+    return TIPO_PESSOA;
+}
+
 // Funções da Classe
 
 void Pessoa::ImprimeNome() const
@@ -72,7 +78,6 @@ void Pessoa::ImprimePessoa() const
     std::cout << "CPF: " << getCPF() << std::endl; 
     std::cout << "Data de Nascimento: "; getNascimento().imprimeData();
 
-    std::cout << std::endl; 
 }
 
 
@@ -83,7 +88,7 @@ void Pessoa::escreveNome()
     
     do 
     {
-        std::cout << "Nome: ";
+        std::cout << "\nNome: ";
         std::getline(std::cin, nome);
 
             if ( nome.empty())
@@ -171,4 +176,141 @@ bool Pessoa::formataCPF(const std::string &texto, std::string &formatado)
 
     std::cout<< "\nErro: CPF invalido." << std::endl;
     return false;
+}
+
+// CLASSE PROFESSOR 
+
+
+// Construtor
+
+Professor::Professor() : instituicao(""), materia("")
+{
+}
+
+Professor::~Professor()
+{
+}
+
+std::string Professor::getInstituicao () const
+{
+    return this->instituicao;
+}
+
+std::string Professor::getMateria () const
+{
+    return this->materia;
+}
+
+int Professor::getTipo() const
+{
+    return TIPO_PROFESSOR;
+}
+
+// Metodos da Classe Professor
+
+void Professor::escrevePessoa()
+{
+
+    std::string faculdade;
+    std::string materia;
+
+    Pessoa::escrevePessoa();
+
+    std::cout << "Instituição: ";
+    std::getline(std::cin, faculdade);
+    Professor::setinstituicao(faculdade);
+
+    std::cout << "Materia: ";
+    std::getline(std::cin, materia);
+    std::cout << std::endl;
+    Professor::setMateria(materia);
+
+}
+
+void Professor::ImprimePessoa() const
+{
+
+    Pessoa::ImprimePessoa();
+    std::cout << "Instituição: " << getInstituicao() << std::endl; 
+    std::cout << "Materia: "     << getMateria()     << std::endl;
+
+}
+
+void Professor::setinstituicao(std::string instituicao)
+{
+    this->instituicao = instituicao;
+}
+
+void Professor::setMateria(std::string materia)
+{
+    this->materia = materia;
+}
+
+
+// CLASSE Aluno
+
+
+// Construtor
+
+Aluno::Aluno()
+{
+    matriculados++;
+}
+
+// Destrutor
+
+Aluno::~Aluno()
+{
+}
+
+int Aluno::getMatricula() const
+{
+    return this->matricula;
+}
+
+std::string Aluno::getCurso() const
+{
+    return this->curso;
+}
+
+int Aluno::getTipo() const
+{
+    return TIPO_ALUNO;
+}
+
+// Metodos da Classe Aluno
+
+void Aluno::setMatricula()
+{
+    this->matricula = matriculados;
+}
+
+void Aluno::setCurso(std::string curso)
+{
+    this->curso = curso;
+}
+
+
+void Aluno::escrevePessoa()
+{
+
+    Pessoa::escrevePessoa();
+
+    std::string Curso;
+    std::cout << "Curso: ";
+    std::getline(std::cin, curso);
+
+    setCurso(curso);
+    setMatricula();
+
+}
+
+
+void Aluno::ImprimePessoa() const
+{
+
+    Pessoa::ImprimePessoa();
+    std::cout << "Matricula: " << getMatricula() << std::endl; 
+    std::cout << "Curso: "     << getCurso()     << std::endl;
+
 }

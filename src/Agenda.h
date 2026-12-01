@@ -10,10 +10,8 @@ class Agenda
 {
     private:
         Pessoa* pessoas[MAX_P_PESSOAS];
-        int quantidade;
+        inline static int quantidadeDePessoas = 0;
 
-        // Função Extra de Debug
-        bool cadastraDeLinha(const std::string &linha);
 
     public:
          
@@ -35,13 +33,13 @@ class Agenda
         bool pesquisaNome();
         bool pesquisaCPF();
         bool excluirPessoa();
-        // bool apagarTodasPessoas();
+        
+        bool apagarTodasPessoas();
 
 
+        // Função complementar
 
-        // Função Extra de Debug
-        int  carregaArquivo(const std::string &caminho);
-
+        int lerTipo();
 };
 
 
