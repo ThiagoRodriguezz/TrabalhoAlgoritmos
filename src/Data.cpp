@@ -307,15 +307,16 @@ void Data::escreveData()
  *
  * A data é exibida no formato dia/mês/ano.
  */
-void Data::imprimeData()
+bool Data::imprimeData()
 {
     if ( !dataEstaDefinida())  /* Evita imprimir a data padrao do construtor (0/0/0000) */
     {
         std::cout << "ERRO. Data não informada" << std::endl;
-        return;
+        return false;
     }
 
     std::cout << "" << getDia() << "/" << "" << getMes() << "/" << getAno() << std::endl;
+    return true;
 }
 
 

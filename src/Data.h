@@ -50,7 +50,7 @@ class Data
         static int      diaMes( int mes, int ano ); /* do tipo static int pois ela nao depende de nenhum atributo da classe, apenas parametros */
 
         void       escreveData();
-        void       imprimeData();
+        bool       imprimeData();
 
         // Funções complementares
 

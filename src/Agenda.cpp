@@ -23,7 +23,7 @@ Agenda::Agenda()
 
 Agenda::~Agenda()
 {
-    for (int i = 0; i < quantidadeDePessoas; i++)
+    for (int i = 0; i < TAM_PESSOAS; i++)
     {
         delete pessoas[i];
     }
@@ -90,7 +90,7 @@ bool Agenda::cadastraPessoa()
     std::cout << std::endl;
     std::cout << "\t=-=-=-= Cadastro de pessoas. =-=-=-=\n" << std::endl;
 
-    if ( quantidadeDePessoas >= MAX_P_PESSOAS ) /*Impede que sejam criados mais pessoas doq o limite maximo definido*/
+    if ( TAM_PESSOAS >= MAX_P_PESSOAS ) /*Impede que sejam criados mais pessoas doq o limite maximo definido*/
     {
         std::cout << std::endl;
         std::cout << "\tNumero maximo de pessoas ja cadastrado." << std::endl; 
@@ -116,8 +116,8 @@ bool Agenda::cadastraPessoa()
 
     p->escrevePessoa();
 
-    pessoas[quantidadeDePessoas] = p; 
-    quantidadeDePessoas++;
+    pessoas[TAM_PESSOAS] = p; 
+    TAM_PESSOAS++;
 
     pausa();
 
@@ -133,14 +133,14 @@ bool Agenda::cadastraPessoa()
 void Agenda::pessoasCadastradas()
 {
 
-    if ( quantidadeDePessoas == 0 ) /* quantidadeDePessoas é incrementado sempre que cadastraPessoa é executado com sucesso */
+    if ( TAM_PESSOAS == 0 ) /* TAM_PESSOAS é incrementado sempre que cadastraPessoa é executado com sucesso */
     {
         std::cout << std::endl;
         std::cout << "\tNenhuma pessoa cadastrada." << std::endl;
         return;
     }
 
-    for ( int i = 0; i < quantidadeDePessoas; i++ )     /* Essa função foi criada para ser usada exclusivamente nas funções   */
+    for ( int i = 0; i < TAM_PESSOAS; i++ )     /* Essa função foi criada para ser usada exclusivamente nas funções   */
     {                                                   /* que apagam uma pessoa ou a agenda inteira, ela mostra um nome e um */ 
         printf("[%d] - ", i+1);                         /* indice correspondente de cada pessoa.                               */
         pessoas[i]->ImprimeNome();
@@ -163,7 +163,7 @@ void Agenda::listarPessoas()
     std::cout << std::endl;
     std::cout << "\t=-=-=-= Listagem de pessoas. =-=-=-=\n" << std::endl;
 
-    if ( quantidadeDePessoas == 0 )
+    if ( TAM_PESSOAS == 0 )
     {
         std::cout << std::endl;
         std::cout << "\tNenhuma pessoa cadastrada." << std::endl;
@@ -186,7 +186,7 @@ void Agenda::listarPessoas()
         std::cout << "\tAlunos: " << std::endl;
     }
 
-    for ( int i = 0; i < quantidadeDePessoas; i++)  
+    for ( int i = 0; i < TAM_PESSOAS; i++)  
     {                                               
         if ( pessoas[i]->getTipo() == tipo )        /* Percorre o vetor de ponteiros verificando se o tipo é */
         {                                           /* o mesmo que o usuario inseriu, caso for ele imprime.  */
@@ -227,7 +227,7 @@ bool Agenda::listarAniversariantes()
     std::cout << std::endl;
     std::cout << "\t=-=-=-= Listagem de aniversariantes. =-=-=-=\n" << std::endl;
 
-    if ( quantidadeDePessoas == 0 )
+    if ( TAM_PESSOAS == 0 )
     {
         std::cout << std::endl;
         std::cout << "\tNenhuma pessoa cadastrada." << std::endl;
@@ -250,11 +250,17 @@ bool Agenda::listarAniversariantes()
 
     bool anivesariantes = false; /*FLAG criada para caso nao tenha aniversariantes cadastrados no mês pesquisado*/
     
-    for ( int i = 0; i < quantidadeDePessoas; i++)
+    int contador = 0;
+    for ( int i = 0; i < TAM_PESSOAS; i++)
     {
         if ( pessoas[i]->getNascimento().getMes() == mes )
         {
-            pessoas[i]->ImprimePessoa();
+
+            contador++;
+
+            std::cout << "\n[" << contador << "] - " << pessoas[i]->getNome() << " - ";
+            pessoas[i]->getNascimento().imprimeData();
+            
             anivesariantes = true;
         } 
     }
@@ -285,7 +291,7 @@ bool Agenda::pesquisaNome()
     std::cout << std::endl;
     std::cout << "\t=-=-=-= Pesquisa por nome. =-=-=-=\n" << std::endl;
 
-    if ( quantidadeDePessoas == 0 )
+    if ( TAM_PESSOAS == 0 )
     {
         std::cout << std::endl;
         std::cout << "\tNenhuma pessoa cadastrada." << std::endl;
@@ -298,7 +304,7 @@ bool Agenda::pesquisaNome()
     std::cout << "Entre com o primero nome: ";
     std::getline(std::cin, nome);
 
-    for ( int i = 0; i < quantidadeDePessoas; i++)
+    for ( int i = 0; i < TAM_PESSOAS; i++)
     {
         if ( pessoas[i]->getNome() == nome )
         {
@@ -334,7 +340,7 @@ bool Agenda::pesquisaCPF()
     std::cout << std::endl;
     std::cout << "\t=-=-=-= Pesquisa por CPF. =-=-=-=\n" << std::endl;
 
-    if ( quantidadeDePessoas == 0 )
+    if ( TAM_PESSOAS == 0 )
     {
         std::cout << std::endl;
         std::cout << "\tNenhuma pessoa cadastrada." << std::endl;
@@ -356,7 +362,7 @@ bool Agenda::pesquisaCPF()
         return false;
     }
 
-    for ( int i = 0; i < quantidadeDePessoas; i++)
+    for ( int i = 0; i < TAM_PESSOAS; i++)
     {
 
         if ( pessoas[i]->getCPF() == CPF_FORMATADO )
@@ -388,7 +394,7 @@ bool Agenda::excluirPessoa()
     std::cout << std::endl;
     std::cout << "\t=-=-=-= Excluir uma pessoa. =-=-=-=\n" << std::endl;
     
-    if ( quantidadeDePessoas == 0 )
+    if ( TAM_PESSOAS == 0 )
     {
         std::cout << std::endl;
         std::cout << "\tNenhuma pessoa cadastrada." << std::endl;
@@ -402,7 +408,7 @@ bool Agenda::excluirPessoa()
 
     if ( indice == 0 ) return false;
 
-    if ( indice > quantidadeDePessoas )
+    if ( indice > TAM_PESSOAS )
     {
         std::cout << std::endl;
         std::cout << "\tIndice invalido." << std::endl;
@@ -412,13 +418,13 @@ bool Agenda::excluirPessoa()
     indice = indice - 1; /* Corrige o indice, o listarPessoas mostra pessoas de 1 - 30 */
     delete pessoas[indice];
 
-    for ( int i = indice; i < quantidadeDePessoas - 1; i++ )
+    for ( int i = indice; i < TAM_PESSOAS - 1; i++ )
     {
         pessoas[i] = pessoas[i+1];
     }
 
-    quantidadeDePessoas--;
-    pessoas[quantidadeDePessoas] = nullptr;
+    TAM_PESSOAS--;
+    pessoas[TAM_PESSOAS] = nullptr;
 
     std::cout << std::endl;
     std::cout << "\tExcluido com sucesso." << std::endl;
@@ -442,7 +448,7 @@ bool Agenda::apagarTodasPessoas()
     std::cout << std::endl;
     std::cout << "\t=-=-=-= Limpar a agenda. =-=-=-=\n" << std::endl;
     
-    if ( quantidadeDePessoas == 0 )
+    if ( TAM_PESSOAS == 0 )
     {
         std::cout << std::endl;
         std::cout << "\tNenhuma pessoa cadastrada." << std::endl;
@@ -468,13 +474,13 @@ bool Agenda::apagarTodasPessoas()
     
     if ( x == 2 ) return false;
 
-    for ( int i = 0; i < quantidadeDePessoas; i++ )
+    for ( int i = 0; i < TAM_PESSOAS; i++ )
     {
         delete pessoas[i];      /*Deleta a pessoa cadastrada na posição do vetor*/
         pessoas[i] = nullptr;   /*Transforma o ponteiro que antes apontava pra pessoa em null por boas praticas.*/
     }
 
-    quantidadeDePessoas = 0; /*Redefine a quantidade de pessoas pra 0, zerando a agenda.*/
+    TAM_PESSOAS = 0; /*Redefine a quantidade de pessoas pra 0, zerando a agenda.*/
     
     std::cout << std::endl;
     std::cout << "\tAgenda limpa com sucesso." << std::endl;
