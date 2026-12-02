@@ -35,28 +35,28 @@ class Data
         
         // getters
 
-        int getDia() const;
-        int getMes() const;
-        int getAno() const;
+        int getDia() const; /* Const pois nenhum atributo é alterado, por boas praticas. */
+        int getMes() const; /* Const pois nenhum atributo é alterado, por boas praticas. */
+        int getAno() const; /* Const pois nenhum atributo é alterado, por boas praticas. */
 
         // Funções da classe
 
         bool        dataValida();
         bool        dataValida( int dia, int mes, int ano );
-        bool        dataEstaDefinida() const;
+        bool        dataEstaDefinida() const; /* Const pois nenhum atributo é alterado, por boas praticas. */
 
         std::string mesExtenso();
 
-        static int      diaMes( int mes, int ano );
+        static int      diaMes( int mes, int ano ); /* do tipo static int pois ela nao depende de nenhum atributo da classe, apenas parametros */
 
         void       escreveData();
         void       imprimeData();
 
         // Funções complementares
 
-        static bool   eBisexto( int ano );
-        bool       formataData( const char texto[], char formatado[] );
-        bool         textToNum( const char data[] );
+        static bool   eBisexto( int ano );  /* do tipo static bool pois ela nao depende de nenhum atributo da classe, apenas parametros */
+        bool       formataData( const char texto[], char formatado[] ); /* char texto[] é const para deixar claro de que ele nao é alterado pela função. */ 
+        bool         textToNum( const char data[] ); /* char data[] é const para deixar claro de que ela nao é alterada pela função. */
 
 };
 

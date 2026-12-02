@@ -106,6 +106,16 @@ int Data::getAno() const
 
 // Funções da Classe
 
+/**
+ * @brief Verifica se a data armazenada no objeto é válida.
+ *
+ * Verifica se o mês está entre 1 e 12, se o dia é positivo
+ * e se respeita a quantidade de dias do mês correspondente,
+ * considerando também os anos bissextos.
+ *
+ * @return true se a data armazenada for válida.
+ * @return false caso contrário.
+ */
 bool Data::dataValida()
 {
     int dia = this->dia;
@@ -127,6 +137,21 @@ bool Data::dataValida()
     return true;
 }
 
+/**
+ * @brief Verifica se uma data informada é válida.
+ *
+ * Analisa os valores de dia, mês e ano, verificando se o mês
+ * está dentro do intervalo permitido e se o dia corresponde
+ * à quantidade de dias do mês informado.
+ * Considera a ocorrência de anos bissextos.
+ *
+ * @param dia Dia a ser validado.
+ * @param mes Mês a ser validado.
+ * @param ano Ano a ser validado.
+ *
+ * @return true se a data for válida.
+ * @return false caso contrário.
+ */
 bool Data::dataValida(int dia, int mes, int ano)
 {
     if (mes < 1 || mes > 12)
@@ -160,13 +185,31 @@ bool Data::dataValida(int dia, int mes, int ano)
     return true;
 }
 
+/**
+ * @brief Verifica se existe uma data definida no objeto.
+ *
+ * Utiliza o atributo mes para identificar se o objeto ainda
+ * possui os valores padrão do construtor ou se uma data foi definida.
+ *
+ * @return true se o mês estiver definido.
+ * @return false caso contrário.
+ */
 bool Data::dataEstaDefinida() const  
 {                                    /*  Criada pra verificar se a data foi definido pelo     */
         return mes != 0;             /*  usuario ou se ta usando o construtor padrão. (0/0/0) */
 
 }
 
-
+/**
+ * @brief Retorna o nome do mês armazenado no objeto.
+ *
+ * Utiliza um vetor de strings contendo os nomes dos meses
+ * para converter o valor numérico do atributo mes em seu
+ * respectivo nome por extenso.
+ *
+ * @return Nome do mês correspondente.
+ * @return "Mês invalido." caso o mês esteja fora do intervalo permitido.
+ */
 std::string Data::mesExtenso()
 {
 
@@ -184,6 +227,18 @@ std::string Data::mesExtenso()
     return mes[this->mes-1];
 }
 
+/**
+ * @brief Determina a quantidade de dias de um mês específico.
+ *
+ * Consulta a quantidade de dias correspondente ao mês informado,
+ * considerando a ocorrência de anos bissextos para o mês de fevereiro.
+ *
+ * @param mes Mês utilizado na consulta.
+ * @param ano Ano utilizado para verificar se é bissexto.
+ *
+ * @return Quantidade de dias do mês informado.
+ * @return 0 caso o mês esteja fora do intervalo permitido.
+ */
 int Data::diaMes(int mes, int ano)
 {
     if (mes < 1 || mes > 12)
@@ -209,20 +264,28 @@ int Data::diaMes(int mes, int ano)
     return mesAlvo;
 }
 
+/**
+ * @brief Solicita e realiza a leitura de uma data de nascimento.
+ *
+ * Recebe a data informada pelo usuário no formato dd/mm/aaaa,
+ * utiliza formataData() para padronizar a entrada e textToNum()
+ * para converter os valores e armazená-los no objeto.
+ * Repete a solicitação enquanto a entrada for inválida.
+ */
 void Data::escreveData()
 {
     bool valido = false;
-
-    char texto[50];
-    char formatado[50];
-
-    do 
+    
+    std::string linha;      /* Porque dessa função: */
+    char formatado[50];     /* Era necessario que a data inserida pelo usuario fosse convertida para dd/mm/aaaa    */
+                            /* Essa função rejeita inputs fora desse formato e formata eles. Caso o usuario digite */
+    do                      /* 1/1/2001 ela transforma em 01/01/2001.                                              */
     {
 
         std::cout << "Data de Nascimento - [dd/mm/aaaa]: ";
-        std::cin.getline(texto, 50);
+        std::getline(std::cin, linha); 
 
-        if ( formataData(texto, formatado) && textToNum(formatado) ) /*  Funções usadas para formatar e depois converter de texto para numero */
+        if ( formataData(linha.c_str(), formatado) && textToNum(formatado) ) /*  Funções usadas para formatar e depois converter de texto para numero */
         {
             valido = true;
         }
@@ -236,10 +299,17 @@ void Data::escreveData()
 
 }
 
-
+/**
+ * @brief Exibe a data armazenada no objeto.
+ *
+ * Verifica se existe uma data definida antes de realizar a impressão.
+ * Caso contrário, informa que a data não foi fornecida.
+ *
+ * A data é exibida no formato dia/mês/ano.
+ */
 void Data::imprimeData()
 {
-    if ( !dataEstaDefinida())
+    if ( !dataEstaDefinida())  /* Evita imprimir a data padrao do construtor (0/0/0000) */
     {
         std::cout << "ERRO. Data não informada" << std::endl;
         return;
@@ -251,6 +321,17 @@ void Data::imprimeData()
 
 // Funções complementares
 
+/**
+ * @brief Verifica se determinado ano é bissexto.
+ *
+ * Utiliza as regras do calendário gregoriano para determinar
+ * se o ano possui 366 dias.
+ *
+ * @param ano Ano que será verificado.
+ *
+ * @return true se o ano for bissexto.
+ * @return false caso contrário.
+ */
 bool Data::eBisexto( int ano )  /*  Verifica se um ano é bisexto ou nao   */
 {
     bool bisexto = false;
@@ -263,6 +344,20 @@ bool Data::eBisexto( int ano )  /*  Verifica se um ano é bisexto ou nao   */
     return bisexto;
 }
 
+/**
+ * @brief Valida e padroniza uma data informada como texto.
+ *
+ * Verifica a estrutura da entrada, identifica os separadores
+ * e valida a quantidade de caracteres de cada componente.
+ * Padroniza dia e mês com dois dígitos e mantém o ano com
+ * até quatro dígitos, permitindo também anos negativos.
+ *
+ * @param texto String contendo a data informada pelo usuário.
+ * @param formatado Vetor de caracteres que receberá a data formatada.
+ *
+ * @return true se a entrada possuir formato válido.
+ * @return false caso sejam encontrados caracteres ou formatos inválidos.
+ */
 bool Data::formataData(const char texto[], char formatado[])
 {
     int posFinal = strlen(texto);
@@ -404,12 +499,25 @@ bool Data::formataData(const char texto[], char formatado[])
     return true;
 }
 
+/**
+ * @brief Converte uma data formatada em texto para valores numéricos.
+ *
+ * Extrai os valores de dia, mês e ano da string recebida,
+ * realiza a conversão dos caracteres para números inteiros,
+ * verifica a validade da data e, caso seja válida,
+ * armazena os valores no objeto utilizando setData().
+ *
+ * @param data String contendo a data no formato dd/mm/aaaa.
+ *
+ * @return true se a conversão e o armazenamento forem realizados com sucesso.
+ * @return false se a data for inválida.
+ */
 bool Data::textToNum(const char data[])
 {
     int dia, mes, ano = 0;
 
-    dia = (data[0] - '0') * 10 + (data[1] - '0');
-    mes = (data[3] - '0') * 10 + (data[4] - '0');
+    dia = (data[0] - '0') * 10 + (data[1] - '0'); /*Transforma o primeiro numero de dia em dezena e o segundo em unidade */
+    mes = (data[3] - '0') * 10 + (data[4] - '0'); /*Transforma o primeiro numero de mes em dezena e o segundo em unidade */
 
     int inicioAno = 6;
     int sinal = 1;
@@ -422,7 +530,7 @@ bool Data::textToNum(const char data[])
 
     for (int i = inicioAno; data[i] != '\0'; i++)
     {
-        ano = ano * 10 + (data[i] - '0');
+        ano = ano * 10 + (data[i] - '0'); /*Formata os digitos de ano em milhar, centena, dezena, unidade.*/
     }
 
     ano *= sinal;

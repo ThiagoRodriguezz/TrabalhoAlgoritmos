@@ -62,6 +62,11 @@ int Pessoa::getTipo() const
 
 // Funções da Classe
 
+/**
+ * @brief Exibe o nome da pessoa.
+ *
+ * Imprime o nome armazenado no objeto, seguido de uma quebra de linha.
+ */
 void Pessoa::ImprimeNome() const
 {
 
@@ -69,6 +74,11 @@ void Pessoa::ImprimeNome() const
 
 }
 
+/**
+ * @brief Exibe os dados pessoais da pessoa.
+ *
+ * Imprime o nome, CPF e data de nascimento do objeto.
+ */
 void Pessoa::ImprimePessoa() const
 {
 
@@ -80,7 +90,11 @@ void Pessoa::ImprimePessoa() const
 
 }
 
-
+/**
+ * @brief Exibe os dados pessoais da pessoa.
+ *
+ * Imprime o nome, CPF e data de nascimento do objeto.
+ */
 void Pessoa::escreveNome()
 {
     std::string nome;
@@ -106,6 +120,13 @@ void Pessoa::escreveNome()
 
 }
 
+/**
+ * @brief Solicita, valida e armazena o CPF da pessoa.
+ *
+ * Recebe o CPF informado pelo usuário, utiliza formataCPF() para
+ * validar e formatar o documento e armazena o resultado no objeto.
+ * Caso seja inválido, solicita uma nova entrada.
+ */
 void Pessoa::escreveCPF()
 {
     std::string formatado = "";
@@ -118,7 +139,7 @@ void Pessoa::escreveCPF()
         std::cout << "CPF: ";
         std::getline(std::cin, CPF);
 
-        if ( formataCPF(CPF, formatado) )
+        if ( formataCPF(CPF, formatado) ) /*Passa pelo validador antes de ser setado*/
         {
             setCPF(formatado);
             valido = true;
@@ -133,11 +154,23 @@ void Pessoa::escreveCPF()
 
 }
 
+/**
+ * @brief Solicita e armazena a data de nascimento da pessoa.
+ *
+ * Encaminha a leitura da data de nascimento para o método
+ * escreveData() do atributo nascimento.
+ */
 void Pessoa::escreveNascimento()
 {
     this->nascimento.escreveData();
 }
 
+/**
+ * @brief Realiza a leitura dos dados pessoais da pessoa.
+ *
+ * Executa sequencialmente os métodos responsáveis pela leitura
+ * do nome, CPF e data de nascimento.
+ */
 void Pessoa::escrevePessoa()
 {
     escreveNome();
@@ -147,28 +180,41 @@ void Pessoa::escrevePessoa()
 
 // Funções Complementares
 
+/**
+ * @brief Valida e formata uma string contendo um CPF.
+ *
+ * Percorre o texto informado, extraindo os caracteres numéricos
+ * e permitindo apenas os separadores '.' e '-'.
+ * Verifica se o resultado contém exatamente 11 dígitos.
+ *
+ * @param texto String contendo o CPF informado.
+ * @param formatado String de saída que receberá o CPF sem formatação.
+ *
+ * @return true se o CPF possuir formato válido.
+ * @return false se houver caracteres inválidos ou quantidade incorreta de dígitos.
+ */
 bool Pessoa::formataCPF(const std::string &texto, std::string &formatado)
 {
-    std::string digitos = "";
-    bool valido = true;
-
+    std::string digitos = "";                   /* Porque dessa função?  */
+    bool valido = true;                         /* Era necessario uma função que recebesse um input ( do tipo CPF ) e filtrasse */
+                                                /* somente os numeros. Ex.: Input: 123.456.789-10 Output: 12345678910           */
     int tamanho = texto.size();  
 
     for (int i = 0; i < tamanho && valido; i++)
     {
         char c = texto[i];
 
-        if (std::isdigit(static_cast<unsigned char>(c)))
+        if (std::isdigit(static_cast<unsigned char>(c))) /*Verifica se cada char presente na string é realmente um numero*/
             {
-                digitos = digitos + c;
+                digitos = digitos + c; /* Quando for um numero, ele adiciona esse char a string digitos*/
             }
-        else if (c != '.' && c != '-')
+            else if (c != '.' && c != '-') /* Se houver algum digito alem de . e , ele descarta e da erro. */ 
             {
                 valido = false;
             }
     }
 
-    if ( valido && digitos.size() == 11)
+    if ( valido && digitos.size() == 11) /* Verifica se é valido e se o tamanho do CPF correpsonde a 11 numeros */
     {
         formatado = digitos;
         return true;
@@ -208,6 +254,13 @@ int Professor::getTipo() const
 
 // Metodos da Classe Professor
 
+/**
+ * @brief Realiza a leitura dos dados de um professor.
+ *
+ * Executa a leitura dos dados pessoais herdados de Pessoa e
+ * solicita ao usuário a instituição e a matéria lecionada.
+ * Os valores informados são armazenados no objeto.
+ */
 void Professor::escrevePessoa()
 {
 
@@ -227,6 +280,12 @@ void Professor::escrevePessoa()
 
 }
 
+/**
+ * @brief Exibe os dados completos do professor.
+ *
+ * Imprime os dados pessoais herdados de Pessoa, além da
+ * instituição e da matéria lecionada.
+ */
 void Professor::ImprimePessoa() const
 {
 
@@ -252,7 +311,7 @@ void Professor::setMateria(std::string materia)
 
 // Construtor
 
-Aluno::Aluno()
+Aluno::Aluno() : matricula(0)
 {
     matriculados++;
 }
@@ -291,6 +350,12 @@ void Aluno::setCurso(std::string curso)
 }
 
 
+/**
+ * @brief Realiza a leitura dos dados de um aluno.
+ *
+ * Executa a leitura dos dados pessoais herdados de Pessoa,
+ * solicita o curso do aluno e atribui automaticamente sua matrícula.
+ */
 void Aluno::escrevePessoa()
 {
 
@@ -301,11 +366,16 @@ void Aluno::escrevePessoa()
     std::getline(std::cin, curso);
 
     setCurso(curso);
-    setMatricula();
-
+    setMatricula(); /* Setada automaticamente de acordo com o numero de alunos cadastrados. O numero total nunca é decrementado. */
+                    /* Ou seja, cada pessoa recebe uma matricula unica. */
 }
 
-
+/**
+ * @brief Exibe os dados completos do aluno.
+ *
+ * Imprime os dados pessoais herdados de Pessoa, além da
+ * matrícula e do curso.
+ */
 void Aluno::ImprimePessoa() const
 {
 
