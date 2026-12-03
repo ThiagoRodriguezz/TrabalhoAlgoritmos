@@ -12,10 +12,11 @@
 class Pessoa
 {
     private:
+
         std::string nome;
         std::string CPF;
         Data nascimento;
-       
+
     public:
 
 
@@ -53,6 +54,10 @@ class Pessoa
 
         static bool formataCPF( const std::string &CPF, std::string &formatado); /* Do tipo static int pois ela nao depende de nenhum atributo da classe, apenas parametros */
                                                                                  /* Pode ser usada por outras funções por meio de Pessoa::formataCPF() */
+
+        static int lerInteiro(const std::string &msg);
+
+
 };
 
 
@@ -62,25 +67,24 @@ class Professor : public Pessoa
 {
 
     private:
-        std::string instituicao;
-        std::string materia;
+        std::string titulacao;
     public:
 
     Professor();
+    Professor(std::string nome, std::string CPF, std::string titulacao);
     ~Professor() override; /*Override impoe que a função seja chamada conforme a assinatura da chamada da classe base*/
 
-    std::string getInstituicao () const; /* Const pois nenhum atributo é alterado, por boas praticas. */
+    std::string getTitulacao () const;   /* Const pois nenhum atributo é alterado, por boas praticas. */
     std::string getMateria ()     const; /* Const pois nenhum atributo é alterado, por boas praticas. */
     int getTipo ()       const override; /* Const pois nenhum atributo é alterado. */
-                                         /* Override impoe que a função seja chamada conforme a assinatura da chamada da classe base*/
+                                         /* Override - Confere se a função sobrescreve uma virtual e da erro caso a assinatura esteja divergente*/
 
     void escreveProfessor();
-    void setinstituicao(std::string instituicao);
-    void setMateria(std::string materia);
+    void setTitulacao(std::string titulacao);
 
-    void escrevePessoa()       override; /* Override impoe que a função seja chamada conforme a assinatura da chamada da classe base*/
+    void escrevePessoa()       override; /* Override - Confere se a função sobrescreve uma virtual e da erro caso a assinatura esteja divergente*/
     void ImprimePessoa() const override; /* Const pois nenhum atributo é alterado. */
-                                         /* Override impoe que a função seja chamada conforme a assinatura da chamada da classe base*/
+                                         /* Override - Confere se a função sobrescreve uma virtual e da erro caso a assinatura esteja divergente*/
 };  
 
 class Aluno : public Pessoa
@@ -89,26 +93,24 @@ class Aluno : public Pessoa
     private:
 
         int matricula;
-        std::string curso;
 
     public:
 
     inline static int matriculados = 0; /* inline static faz com que o int seja criado uma vez só durante a execução do programa*/
                                         /* matriculados vai ser usado somente para que cada pessoa tenha uma matricula unica ate o fim do programa*/
     Aluno();
+    Aluno( std::string nome, std::string CPF );
     ~Aluno() override;
 
     int getMatricula ()     const; /* Const pois nenhum atributo é alterado.*/
-    std::string getCurso () const; /* Const pois nenhum atributo é alterado.*/
     int getTipo () const override; /* Const pois nenhum atributo é alterado. */
-                                   /* Override impoe que a função seja chamada conforme a assinatura da chamada da classe base*/
+                                   /* Override - Confere se a função sobrescreve uma virtual e da erro caso a assinatura esteja divergente*/
 
     void setMatricula();
-    void setCurso(std::string curso);
 
-    void escrevePessoa()       override; /* Override impoe que a função seja chamada conforme a assinatura da chamada da classe base*/
+    void escrevePessoa()       override; /* Override - Confere se a função sobrescreve uma virtual e da erro caso a assinatura esteja divergente*/
     void ImprimePessoa() const override; /* Const pois nenhum atributo é alterado. */
-                                         /* Override impoe que a função seja chamada conforme a assinatura da chamada da classe base*/
+                                         /* Override - Confere se a função sobrescreve uma virtual e da erro caso a assinatura esteja divergente*/
 
 };
 

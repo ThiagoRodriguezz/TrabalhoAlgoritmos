@@ -230,23 +230,31 @@ bool Pessoa::formataCPF(const std::string &texto, std::string &formatado)
 
 // Construtor
 
-Professor::Professor() : instituicao(""), materia("")
+Professor::Professor()
 {
+}
+
+Professor::Professor(std::string nome, std::string CPF, std::string titulacao)
+{
+    setNome(nome);
+    setCPF(CPF);
+    setTitulacao(titulacao);
 }
 
 Professor::~Professor()
 {
 }
 
-std::string Professor::getInstituicao () const
+void Professor::setTitulacao(std::string titulacao)
 {
-    return this->instituicao;
+    this->titulacao = titulacao;
 }
 
-std::string Professor::getMateria () const
+std::string Professor::getTitulacao () const
 {
-    return this->materia;
+    return this->titulacao;
 }
+
 
 int Professor::getTipo() const
 {
@@ -259,55 +267,51 @@ int Professor::getTipo() const
  * @brief Realiza a leitura dos dados de um professor.
  *
  * Executa a leitura dos dados pessoais herdados de Pessoa e
- * solicita ao usuário a instituição e a matéria lecionada.
+ * solicita ao usuário a titulação do professor.
  * Os valores informados são armazenados no objeto.
  */
 void Professor::escrevePessoa()
 {
 
-    std::string faculdade;
-    std::string materia;
+    std::string titulacao;
 
     Pessoa::escrevePessoa();
 
-    std::cout << "Instituição: ";
-    std::getline(std::cin, faculdade);
-    Professor::setinstituicao(faculdade);
+    int opcao = -1;
+    do 
+    {
+     
+        std::cout << "\n\t\tQual titulação?\n[1] - Especialista. [2] - Mestre. [3] - Doutor."<< std::endl;
+        opcao = Pessoa::lerInteiro("\nOpção: ");
 
-    std::cout << "Materia: ";
-    std::getline(std::cin, materia);
-    std::cout << std::endl;
-    Professor::setMateria(materia);
+        if ( opcao < 1 || opcao > 3 )
+        {
+            std::cout << "\nOpção invalida!\nInsira novamente.\n";
+        }
 
+    } while ( opcao < 1 || opcao > 3);
+
+    if ( opcao == 1 ) setTitulacao("Especialista");
+    if ( opcao == 2 ) setTitulacao("Mestre");
+    if ( opcao == 3 ) setTitulacao("Doutor");
 }
 
 /**
  * @brief Exibe os dados completos do professor.
  *
  * Imprime os dados pessoais herdados de Pessoa, além da
- * instituição e da matéria lecionada.
+ * titulação.
  */
 void Professor::ImprimePessoa() const
 {
 
     Pessoa::ImprimePessoa();
-    std::cout << "Instituição: " << getInstituicao() << std::endl; 
-    std::cout << "Materia: "     << getMateria()     << std::endl;
+    std::cout << "Titulação: " << getTitulacao() << std::endl; 
 
 }
 
-void Professor::setinstituicao(std::string instituicao)
-{
-    this->instituicao = instituicao;
-}
 
-void Professor::setMateria(std::string materia)
-{
-    this->materia = materia;
-}
-
-
-// CLASSE Aluno
+// Classe #ALUNO
 
 
 // Construtor
@@ -317,20 +321,30 @@ Aluno::Aluno() : matricula(0)
     matriculados++;
 }
 
+Aluno::Aluno(std::string nome, std::string CPF)
+{
+    setNome(nome);
+    setCPF(CPF);
+}
+
 // Destrutor
 
 Aluno::~Aluno()
 {
 }
 
+// Setters
+
+void Aluno::setMatricula()
+{
+    this->matricula = matriculados;
+}
+
+// Getters
+
 int Aluno::getMatricula() const
 {
     return this->matricula;
-}
-
-std::string Aluno::getCurso() const
-{
-    return this->curso;
 }
 
 int Aluno::getTipo() const
@@ -339,16 +353,6 @@ int Aluno::getTipo() const
 }
 
 // Metodos da Classe Aluno
-
-void Aluno::setMatricula()
-{
-    this->matricula = matriculados;
-}
-
-void Aluno::setCurso(std::string curso)
-{
-    this->curso = curso;
-}
 
 
 /**
@@ -361,12 +365,6 @@ void Aluno::escrevePessoa()
 {
 
     Pessoa::escrevePessoa();
-
-    std::string Curso;
-    std::cout << "Curso: ";
-    std::getline(std::cin, curso);
-
-    setCurso(curso);
     setMatricula(); /* Setada automaticamente de acordo com o numero de alunos cadastrados. O numero total nunca é decrementado. */
                     /* Ou seja, cada pessoa recebe uma matricula unica. */
 }
@@ -382,6 +380,58 @@ void Aluno::ImprimePessoa() const
 
     Pessoa::ImprimePessoa();
     std::cout << "Matricula: " << getMatricula() << std::endl; 
-    std::cout << "Curso: "     << getCurso()     << std::endl;
+
 
 }
+
+/**
+ * @brief Lê e valida um número inteiro informado pelo usuário.
+ *
+ * Aceita somente entradas compostas por dígitos numéricos,
+ * com comprimento entre 1 e 9 caracteres.
+ *
+ * @param msg Mensagem apresentada ao usuário antes da leitura.
+ *
+ * @return Valor inteiro correspondente à entrada validada.
+ */
+int Pessoa::lerInteiro(const std::string &msg)
+{
+
+    std::string linha;      /* Porque dessa função?:                                                      */
+    int valor = 0;          /* Como durante a criação do codigo eu escolhi pedir pro usuario digitar      */
+    bool valido = false;    /* um numero para selecionar uma opção, muita das vezes ficava um \n preso    */
+                            /* no buffer que o getLine acabava comendo, por consequencia: Strings vazias. */
+    while ( !valido )
+    {
+        std::cout << msg; // Imprime a mensagem passada pelo Usuario.
+        std::getline(std::cin, linha);
+
+        int tam = linha.size(); // devolve a quantidade de bytes da string
+        valido = ( tam >= 1 && tam <= 9 );  // tam <= 9 pra garantir que o numero digitado caiba dentro de um int
+
+        for ( int i = 0; i < tam && valido; i++ )
+        {
+            if (!std::isdigit(static_cast<unsigned char>(linha[i])))    /* isDigit checa se um char é digito ou nao entre 0 - 9. */
+                valido = false;                                         /* static_cast foi usado somente para deixar explicito a conversao */
+        }                                                               /* de um char ( linha[i] ) para um unsigned char, que é um caractere sem sinal */
+
+        if ( valido )
+        {
+            valor = 0;
+
+            for ( int i = 0; i < tam; i++ )
+            {
+                valor = valor * 10 + (linha[i] - '0');   /* Caso todos caracteres sejam numeros, essa parte da função */ 
+            }                                            /* vai passar de caractere em caractere convertendo em numero*/
+        }                                                /* e depois em unidade, dezena, centena e assim por diante   */
+        else
+        {
+                std::cout << "Digite apenas numeros." << std::endl; /* Mensagem de erro caso oq foi digitado tenha letras.*/
+        }
+
+    }
+
+    return valor; // Devolve o valor convertido
+}
+
+

@@ -54,7 +54,7 @@ void Agenda::menu()
         std::cout << "6 - Excluir pessoa." << std::endl;
         std::cout << "7 - Apagar todas as pessoas cadastradas." << std::endl;
 
-        x = lerInteiro("\nOpção: ");
+        x = Pessoa::lerInteiro("\nOpção: ");
 
         switch(x)
         {
@@ -238,7 +238,7 @@ bool Agenda::listarAniversariantes()
     
     while ( mes < 1 || mes > 12 )
     {
-        mes = lerInteiro("Mes [1 - 12]: ");
+        mes = Pessoa::lerInteiro("Mes [1 - 12]: ");
 
         if ( mes < 1 || mes > 12 )
         {
@@ -404,7 +404,7 @@ bool Agenda::excluirPessoa()
     pessoasCadastradas();
 
     std::cout << "[0] - Sair.\n" << std::endl;
-    int indice = lerInteiro("Qual pessoa você deseja excluir?: ");
+    int indice = Pessoa::lerInteiro("Qual pessoa você deseja excluir?: ");
 
     if ( indice == 0 ) return false;
 
@@ -462,7 +462,7 @@ bool Agenda::apagarTodasPessoas()
     do 
     {
         std::cout << "Tem certeza que deseja excluir todas pessoas?\n" << std::endl;
-        x = lerInteiro("[1] - Sim.\n[2] - Não.\n\nOpcao: ");
+        x = Pessoa::lerInteiro("[1] - Sim.\n[2] - Não.\n\nOpcao: ");
         
         if ( x < 1 || x > 2 )
         {
@@ -480,7 +480,7 @@ bool Agenda::apagarTodasPessoas()
         pessoas[i] = nullptr;   /*Transforma o ponteiro que antes apontava pra pessoa em null por boas praticas.*/
     }
 
-    TAM_PESSOAS = 0; /*Redefine a quantidade de pessoas pra 0, zerando a agenda.*/
+    TAM_PESSOAS = 0;  /*Redefine a quantidade de pessoas pra 0, zerando a agenda.*/
     
     std::cout << std::endl;
     std::cout << "\tAgenda limpa com sucesso." << std::endl;
@@ -510,11 +510,14 @@ int Agenda::lerTipo()
                             /* se fez necessario que houvesse a opção de escolher entre um dos dois */
     do                      /* letTipo() faz essa pergunta. */
     {
+        
         printf("[1] - Professor.\n");
         printf("[2] - Aluno.\n");
-        printf("[0] - Sair.\n");
 
-        tipo = lerInteiro("\nTipo: ");
+        printf("\n[0] - Voltar ao menu anterior.\n");
+        
+
+        tipo = Pessoa::lerInteiro("\nTipo: ");
 
         if ( tipo == TIPO_ALUNO || tipo == TIPO_PROFESSOR || tipo == 0 )
         {
@@ -532,57 +535,55 @@ int Agenda::lerTipo()
     return tipo;
 }
 
+// /**
+//  * @brief Lê e valida um número inteiro informado pelo usuário.
+//  *
+//  * Aceita somente entradas compostas por dígitos numéricos,
+//  * com comprimento entre 1 e 9 caracteres.
+//  *
+//  * @param msg Mensagem apresentada ao usuário antes da leitura.
+//  *
+//  * @return Valor inteiro correspondente à entrada validada.
+//  */
+// int Agenda::lerInteiro(const std::string &msg)
+// {
 
-/**
- * @brief Lê e valida um número inteiro informado pelo usuário.
- *
- * Aceita somente entradas compostas por dígitos numéricos,
- * com comprimento entre 1 e 9 caracteres.
- *
- * @param msg Mensagem apresentada ao usuário antes da leitura.
- *
- * @return Valor inteiro correspondente à entrada validada.
- */
-int Agenda::lerInteiro(const std::string &msg)
-{
+//     std::string linha;      /* Porque dessa função?:                                                      */
+//     int valor = 0;          /* Como durante a criação do codigo eu escolhi pedir pro usuario digitar      */
+//     bool valido = false;    /* um numero para selecionar uma opção, muita das vezes ficava um \n preso    */
+//                             /* no buffer que o getLine acabava comendo, por consequencia: Strings vazias. */
+//     while ( !valido )
+//     {
+//         std::cout << msg; // Imprime a mensagem passada pelo Usuario.
+//         std::getline(std::cin, linha);
 
-    std::string linha;      /* Porque dessa função?:                                                      */
-    int valor = 0;          /* Como durante a criação do codigo eu escolhi pedir pro usuario digitar      */
-    bool valido = false;    /* um numero para selecionar uma opção, muita das vezes ficava um \n preso    */
-                            /* no buffer que o getLine acabava comendo, por consequencia: Strings vazias. */
-    while ( !valido )
-    {
-        std::cout << msg; // Imprime a mensagem passada pelo Usuario.
-        std::getline(std::cin, linha);
+//         int tam = linha.size(); // devolve a quantidade de bytes da string
+//         valido = ( tam >= 1 && tam <= 9 );  // tam <= 9 pra garantir que o numero digitado caiba dentro de um int
 
-        int tam = linha.size(); // devolve a quantidade de bytes da string
-        valido = ( tam >= 1 && tam <= 9 );  // tam <= 9 pra garantir que o numero digitado caiba dentro de um int
+//         for ( int i = 0; i < tam && valido; i++ )
+//         {
+//             if (!std::isdigit(static_cast<unsigned char>(linha[i])))    /* isDigit checa se um char é digito ou nao entre 0 - 9. */
+//                 valido = false;                                         /* static_cast foi usado somente para deixar explicito a conversao */
+//         }                                                               /* de um char ( linha[i] ) para um unsigned char, que é um caractere sem sinal */
 
-        for ( int i = 0; i < tam && valido; i++ )
-        {
-            if (!std::isdigit(static_cast<unsigned char>(linha[i])))    /* isDigit checa se um char é digito ou nao entre 0 - 9. */
-                valido = false;                                         /* static_cast foi usado somente para deixar explicito a conversao */
-        }                                                               /* de um char ( linha[i] ) para um unsigned char, que é um caractere sem sinal */
+//         if ( valido )
+//         {
+//             valor = 0;
 
-        if ( valido )
-        {
-            valor = 0;
+//             for ( int i = 0; i < tam; i++ )
+//             {
+//                 valor = valor * 10 + (linha[i] - '0');   /* Caso todos caracteres sejam numeros, essa parte da função */ 
+//             }                                            /* vai passar de caractere em caractere convertendo em numero*/
+//         }                                                /* e depois em unidade, dezena, centena e assim por diante   */
+//         else
+//         {
+//                 std::cout << "Digite apenas numeros." << std::endl; /* Mensagem de erro caso oq foi digitado tenha letras.*/
+//         }
 
-            for ( int i = 0; i < tam; i++ )
-            {
-                valor = valor * 10 + (linha[i] - '0');   /* Caso todos caracteres sejam numeros, essa parte da função */ 
-            }                                            /* vai passar de caractere em caractere convertendo em numero*/
-        }                                                /* e depois em unidade, dezena, centena e assim por diante   */
-        else
-        {
-                std::cout << "Digite apenas numeros." << std::endl; /* Mensagem de erro caso oq foi digitado tenha letras.*/
-        }
+//     }
 
-    }
-
-    return valor; // Devolve o valor convertido
-}
-
+//     return valor; // Devolve o valor convertido
+// }
 
 /**
  * @brief Aguarda o usuário pressionar ENTER para continuar.
