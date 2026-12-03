@@ -69,7 +69,7 @@ void Agenda::menu()
 
             default: 
                 std::cout <<"Valor diferente das opcoes [0,7] - " << x << "."<< std::endl;
-                getchar();
+                pausa();
         }
 
     } while ( x != 0 );
@@ -140,9 +140,9 @@ void Agenda::pessoasCadastradas()
         return;
     }
 
-    for ( int i = 0; i < TAM_PESSOAS; i++ )     /* Essa função foi criada para ser usada exclusivamente nas funções   */
-    {                                                   /* que apagam uma pessoa ou a agenda inteira, ela mostra um nome e um */ 
-        printf("[%d] - ", i+1);                         /* indice correspondente de cada pessoa.                               */
+    for ( int i = 0; i < TAM_PESSOAS; i++ )     /* Essa função foi criada para ser usada exclusivamente nas funções    */
+    {                                           /* que apagam uma pessoa ou a agenda inteira, ela mostra um nome e um  */ 
+        std::cout << "[" << i+1 << "] - ";      /* indice correspondente de cada pessoa.                               */
         pessoas[i]->ImprimeNome();
     }
 
@@ -301,7 +301,7 @@ bool Agenda::pesquisaNome()
     bool encontrado = false; /* FLAG para caso nao encontre pessoas cadastradas com esse nome.*/
 
     std::string nome;
-    std::cout << "Entre com o primero nome: ";
+    std::cout << "Entre com o nome completo: ";
     std::getline(std::cin, nome);
 
     for ( int i = 0; i < TAM_PESSOAS; i++)
@@ -372,8 +372,13 @@ bool Agenda::pesquisaCPF()
         } 
     }
 
-    pausa();
 
+    if (!encontrado)
+    {
+        std::cout << "\n\tNenhuma pessoa cadastrada com esse CPF." << std::endl;
+    }
+
+    pausa();
     return encontrado;
 
  }
@@ -510,9 +515,9 @@ int Agenda::lerTipo()
                             /* se fez necessario que houvesse a opção de escolher entre um dos dois */
     do                      /* letTipo() faz essa pergunta. */
     {
-        printf("[1] - Professor.\n");
-        printf("[2] - Aluno.\n");
-        printf("[0] - Sair.\n");
+        std::cout << "[1] - Professor.\n";
+        std::cout << "[2] - Aluno.\n";
+        std::cout << "[0] - Sair.\n";
 
         tipo = lerInteiro("\nTipo: ");
 

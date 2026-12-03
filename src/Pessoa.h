@@ -36,18 +36,17 @@ class Pessoa
         std::string getCPF ()  const;       /* Const pois nenhum atributo é alterado, por boas praticas. */
         Data getNascimento()   const;       /* Const pois nenhum atributo é alterado, por boas praticas. */
 
-        virtual int getTipo () const;       /* Virtual pois as classes filhas podem alterar. Const pois nenhum atributo é alterado, por boas praticas. */
+        virtual int getTipo () const;       /* Virtual pois as classes filhas podem alterar a função. Const pois nenhum atributo é alterado, por boas praticas. */
 
         // Funções da Classe
 
         void ImprimeNome()           const; /* Const pois nenhum atributo é alterado, por boas praticas. */
         virtual void ImprimePessoa() const; /* Virtual pois as classes filhas podem alterar. Const pois nenhum atributo é alterado, por boas praticas. */
-        void ImprimeCPF()            const; /* Const pois nenhum atributo é alterado, por boas praticas. */
 
         void escreveNome();
         void escreveCPF();
         void escreveNascimento();
-        virtual void escrevePessoa(); /* Virtual pois as classes filhas podem alterar. */
+        virtual void escrevePessoa(); /* Virtual pois as classes filhas podem alterar a função. */
 
         // Funções Complementares
 
@@ -67,18 +66,17 @@ class Professor : public Pessoa
     public:
 
     Professor();
-    ~Professor() override; /*Override impoe que a função seja chamada conforme a assinatura da chamada da classe base*/
+    ~Professor() override; /* Override - Confere se a função reescreve uma virtual e da erro se a assinatura for diferente*/
 
     std::string getInstituicao () const; /* Const pois nenhum atributo é alterado, por boas praticas. */
     std::string getMateria ()     const; /* Const pois nenhum atributo é alterado, por boas praticas. */
     int getTipo ()       const override; /* Const pois nenhum atributo é alterado. */
-                                         /* Override impoe que a função seja chamada conforme a assinatura da chamada da classe base*/
+                                         /* Override - Confere se a função reescreve uma virtual e da erro se a assinatura for diferente*/
 
-    void escreveProfessor();
     void setinstituicao(std::string instituicao);
     void setMateria(std::string materia);
 
-    void escrevePessoa()       override; /* Override impoe que a função seja chamada conforme a assinatura da chamada da classe base*/
+    void escrevePessoa()       override; /* Override - Confere se a função reescreve uma virtual e da erro se a assinatura for diferente*/
     void ImprimePessoa() const override; /* Const pois nenhum atributo é alterado. */
                                          /* Override impoe que a função seja chamada conforme a assinatura da chamada da classe base*/
 };  
@@ -101,14 +99,14 @@ class Aluno : public Pessoa
     int getMatricula ()     const; /* Const pois nenhum atributo é alterado.*/
     std::string getCurso () const; /* Const pois nenhum atributo é alterado.*/
     int getTipo () const override; /* Const pois nenhum atributo é alterado. */
-                                   /* Override impoe que a função seja chamada conforme a assinatura da chamada da classe base*/
+                                   /* Override - Confere se a função reescreve uma virtual e da erro se a assinatura for diferente*/
 
     void setMatricula();
     void setCurso(std::string curso);
 
-    void escrevePessoa()       override; /* Override impoe que a função seja chamada conforme a assinatura da chamada da classe base*/
+    void escrevePessoa()       override; /* Override - Confere se a função reescreve uma virtual e da erro se a assinatura for diferente*/
     void ImprimePessoa() const override; /* Const pois nenhum atributo é alterado. */
-                                         /* Override impoe que a função seja chamada conforme a assinatura da chamada da classe base*/
+                                         /* Override - Confere se a função reescreve uma virtual e da erro se a assinatura for diferente*/
 
 };
 

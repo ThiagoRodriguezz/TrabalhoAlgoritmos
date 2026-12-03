@@ -5,6 +5,7 @@
 
 #include <iostream>
 #include <string>
+#include <cctype>
 
 // Metodos da Classe Pessoa
 
@@ -103,7 +104,7 @@ void Pessoa::escreveNome()
     
     do 
     {
-        std::cout << "\nNome: ";
+        std::cout << "\nNome completo: ";
         std::getline(std::cin, nome);
 
             if ( nome.empty())
@@ -147,7 +148,7 @@ void Pessoa::escreveCPF()
         }
         else
         {
-            std::cout<< "Insira novamente.\n"<< std::endl;
+            std::cout<< "\nErro: CPF invalido.\nInsira novamente.\n"<< std::endl;
         }
 
 
@@ -221,7 +222,7 @@ bool Pessoa::formataCPF(const std::string &texto, std::string &formatado)
         return true;
     }
 
-    std::cout<< "\nErro: CPF invalido." << std::endl;
+  
     return false;
 }
 
