@@ -1,7 +1,8 @@
-#include "Pessoa.h"
 
 
 // Dependencias Necessarias
+
+#include "Pessoa.h"
 
 #include <iostream>
 #include <string>
@@ -22,39 +23,83 @@ Pessoa::~Pessoa()
 
 // Setters
 
+/**
+ * @brief Define o nome da pessoa.
+ *
+ * Armazena o nome informado no atributo nome.
+ *
+ * @param nome Nome que será atribuído à pessoa.
+ */
 void Pessoa::setNome(const std::string &nome)
 {
     this->nome = nome;
 }
 
-
+/**
+ * @brief Define o CPF da pessoa.
+ *
+ * Armazena o CPF informado no atributo CPF.
+ *
+ * @param CPF CPF que será atribuído à pessoa.
+ */
 void Pessoa::setCPF(const std::string &CPF)
 {
     this->CPF = CPF;
 }
 
-bool Pessoa::setNascimento( int dia, int mes, int ano )
+/**
+ * @brief Define a data de nascimento da pessoa.
+ *
+ * Encaminha os valores informados para o método setData()
+ * do atributo nascimento.
+ *
+ * @param dia Dia de nascimento.
+ * @param mes Mês de nascimento.
+ * @param ano Ano de nascimento.
+ */
+void Pessoa::setNascimento( int dia, int mes, int ano )
 {
-    return this->nascimento.setData(dia, mes, ano);
+    this->nascimento.setData(dia, mes, ano);
 }
+
 
 // Getters
 
+/**
+ * @brief Retorna o nome da pessoa.
+ *
+ * @return Nome armazenado no objeto.
+ */
 std::string Pessoa::getNome() const
 {
     return this->nome;
 }
 
+/**
+ * @brief Retorna o CPF da pessoa.
+ *
+ * @return CPF armazenado no objeto.
+ */
 std::string Pessoa::getCPF() const
 {
     return this->CPF;
 }
 
+/**
+ * @brief Retorna a data de nascimento da pessoa.
+ *
+ * @return Objeto Data correspondente ao nascimento.
+ */
 Data Pessoa::getNascimento() const
 {
     return this->nascimento;
 }
 
+/**
+ * @brief Retorna o tipo da pessoa.
+ *
+ * @return Código que identifica uma pessoa como Pessoa.
+ */
 int Pessoa::getTipo() const
 {
     return TIPO_PESSOA;
@@ -92,9 +137,20 @@ void Pessoa::ImprimePessoa() const
 }
 
 /**
- * @brief Exibe os dados pessoais da pessoa.
+ * @brief Exibe o tipo da pessoa.
  *
- * Imprime o nome, CPF e data de nascimento do objeto.
+ * Imprime a identificação "Pessoa" na saída padrão.
+ */
+void Pessoa::imprimeTipo() const
+{
+    std::cout << "Pessoa";
+}
+
+/**
+ * @brief Solicita e armazena o nome da pessoa.
+ *
+ * Solicita o nome completo ao usuário e verifica se a entrada
+ * não está vazia. Caso esteja, solicita uma nova entrada.
  */
 void Pessoa::escreveNome()
 {
@@ -103,7 +159,7 @@ void Pessoa::escreveNome()
     
     do 
     {
-        std::cout << "\nNome: ";
+        std::cout << "\nNome completo: ";
         std::getline(std::cin, nome);
 
             if ( nome.empty())
@@ -225,13 +281,14 @@ bool Pessoa::formataCPF(const std::string &texto, std::string &formatado)
     return false;
 }
 
-// CLASSE PROFESSOR 
+// #PROFESSOR 
 
 
 // Construtor
 
 Professor::Professor()
 {
+    quantidade_Professores++;
 }
 
 Professor::Professor(std::string nome, std::string CPF, std::string titulacao)
@@ -243,19 +300,36 @@ Professor::Professor(std::string nome, std::string CPF, std::string titulacao)
 
 Professor::~Professor()
 {
+    quantidade_Professores--;
 }
 
+/**
+ * @brief Define a titulação do professor.
+ *
+ * Armazena a titulação informada no atributo titulacao.
+ *
+ * @param titulacao Titulação que será atribuída ao professor.
+ */
 void Professor::setTitulacao(std::string titulacao)
 {
     this->titulacao = titulacao;
 }
 
+/**
+ * @brief Retorna a titulação do professor.
+ *
+ * @return Titulação armazenada no objeto.
+ */
 std::string Professor::getTitulacao () const
 {
     return this->titulacao;
 }
 
-
+/**
+ * @brief Retorna o tipo do objeto.
+ *
+ * @return Código que identifica o objeto como Professor.
+ */
 int Professor::getTipo() const
 {
     return TIPO_PROFESSOR;
@@ -310,19 +384,29 @@ void Professor::ImprimePessoa() const
 
 }
 
+/**
+ * @brief Exibe o tipo do objeto.
+ *
+ * Imprime a identificação "Professor" na saída padrão.
+ */
+void Professor::imprimeTipo() const
+{
+    std::cout << "Professor";
+}
 
-// Classe #ALUNO
+// #ALUNO
 
 
 // Construtor
 
-Aluno::Aluno() : matricula(0)
+Aluno::Aluno()
 {
-    matriculados++;
+    quantidade_Alunos++;
 }
 
 Aluno::Aluno(std::string nome, std::string CPF)
 {
+    quantidade_Alunos++;
     setNome(nome);
     setCPF(CPF);
 }
@@ -331,22 +415,40 @@ Aluno::Aluno(std::string nome, std::string CPF)
 
 Aluno::~Aluno()
 {
+    quantidade_Alunos--;
 }
 
 // Setters
 
-void Aluno::setMatricula()
+/**
+ * @brief Define a matrícula do aluno.
+ *
+ * Armazena a matrícula informada no atributo matricula.
+ *
+ * @param matricula Matrícula que será atribuída ao aluno.
+ */
+void Aluno::setMatricula(std::string matricula)
 {
-    this->matricula = matriculados;
+    this->matricula = matricula;
 }
 
 // Getters
 
-int Aluno::getMatricula() const
+/**
+ * @brief Retorna a matrícula do aluno.
+ *
+ * @return Matrícula armazenada no objeto.
+ */
+std::string  Aluno::getMatricula() const
 {
     return this->matricula;
 }
 
+/**
+ * @brief Retorna o tipo do objeto.
+ *
+ * @return Código que identifica o objeto como Aluno.
+ */
 int Aluno::getTipo() const
 {
     return TIPO_ALUNO;
@@ -354,6 +456,35 @@ int Aluno::getTipo() const
 
 // Metodos da Classe Aluno
 
+/**
+ * @brief Solicita e armazena a matrícula do aluno.
+ *
+ * Solicita uma matrícula ao usuário e verifica se ela possui
+ * entre 1 e 6 caracteres. Caso contrário, solicita novamente.
+ */
+void Aluno::escreveMatricula()
+{
+    std::string matricula;
+    bool valido = false;
+
+    while(!valido) 
+    {
+        std::cout << "Matricula [6 caracteres]: ";
+        getline(std::cin, matricula);
+
+        if ( matricula.size() < 1 || matricula.size() > 6 )
+        {
+            std::cout << "\nErro: Insira no maximo 6 caracteres.\n" << std::endl; 
+        }
+        else
+        {
+            valido = true;
+        }
+    }
+
+
+    setMatricula(matricula);
+}
 
 /**
  * @brief Realiza a leitura dos dados de um aluno.
@@ -365,8 +496,8 @@ void Aluno::escrevePessoa()
 {
 
     Pessoa::escrevePessoa();
-    setMatricula(); /* Setada automaticamente de acordo com o numero de alunos cadastrados. O numero total nunca é decrementado. */
-                    /* Ou seja, cada pessoa recebe uma matricula unica. */
+    escreveMatricula(); 
+                    
 }
 
 /**
@@ -382,6 +513,16 @@ void Aluno::ImprimePessoa() const
     std::cout << "Matricula: " << getMatricula() << std::endl; 
 
 
+}
+
+/**
+ * @brief Exibe o tipo do objeto.
+ *
+ * Imprime a identificação "Aluno" na saída padrão.
+ */
+void Aluno::imprimeTipo() const
+{
+    std::cout << "Aluno";
 }
 
 /**

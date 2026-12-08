@@ -29,7 +29,7 @@ class Pessoa
 
         void setNome ( const std::string &nome ); /* Const para deixar claro que nome não é alterado pela função*/
         void setCPF ( const std::string &CPF );   /* Const para deixar claro que CPF não é alterado pela função*/
-        bool setNascimento ( int dia, int mes, int ano );
+        void setNascimento ( int dia, int mes, int ano );
 
         // Getters
 
@@ -43,6 +43,7 @@ class Pessoa
 
         void ImprimeNome()           const; /* Const pois nenhum atributo é alterado, por boas praticas. */
         virtual void ImprimePessoa() const; /* Virtual pois as classes filhas podem alterar. Const pois nenhum atributo é alterado, por boas praticas. */
+        virtual void imprimeTipo()   const;
         void ImprimeCPF()            const; /* Const pois nenhum atributo é alterado, por boas praticas. */
 
         void escreveNome();
@@ -63,6 +64,7 @@ class Pessoa
 
 // Classe Professor e Classe aluno. Ambas herdando os atributos e metodos da Classe pessoa.
 
+// #PROFESSOR
 class Professor : public Pessoa
 {
 
@@ -70,48 +72,52 @@ class Professor : public Pessoa
         std::string titulacao;
     public:
 
-    Professor();
-    Professor(std::string nome, std::string CPF, std::string titulacao);
-    ~Professor() override; /*Override impoe que a função seja chamada conforme a assinatura da chamada da classe base*/
+        inline static int quantidade_Professores = 0;
 
-    std::string getTitulacao () const;   /* Const pois nenhum atributo é alterado, por boas praticas. */
-    std::string getMateria ()     const; /* Const pois nenhum atributo é alterado, por boas praticas. */
-    int getTipo ()       const override; /* Const pois nenhum atributo é alterado. */
-                                         /* Override - Confere se a função sobrescreve uma virtual e da erro caso a assinatura esteja divergente*/
+        Professor();
+        Professor(std::string nome, std::string CPF, std::string titulacao);
+        ~Professor() override; /* Override - Confere se a função sobrescreve uma virtual e da erro caso a assinatura esteja divergente*/
 
-    void escreveProfessor();
-    void setTitulacao(std::string titulacao);
+        std::string getTitulacao ()   const; /* Const pois nenhum atributo é alterado, por boas praticas. */
+        int getTipo ()       const override; /* Const pois nenhum atributo é alterado. */
+                                             /* Override - Confere se a função sobrescreve uma virtual e da erro caso a assinatura esteja divergente*/
 
-    void escrevePessoa()       override; /* Override - Confere se a função sobrescreve uma virtual e da erro caso a assinatura esteja divergente*/
-    void ImprimePessoa() const override; /* Const pois nenhum atributo é alterado. */
-                                         /* Override - Confere se a função sobrescreve uma virtual e da erro caso a assinatura esteja divergente*/
+        void escreveProfessor();
+        void setTitulacao(std::string titulacao);
+
+        void escrevePessoa()       override; /* Override - Confere se a função sobrescreve uma virtual e da erro caso a assinatura esteja divergente*/
+        void ImprimePessoa() const override; /* Const pois nenhum atributo é alterado. */
+                                            /* Override - Confere se a função sobrescreve uma virtual e da erro caso a assinatura esteja divergente*/
+        void imprimeTipo()   const override;
 };  
 
+// #ALUNO
 class Aluno : public Pessoa
 {
 
     private:
 
-        int matricula;
-
+        std::string matricula;
+    
     public:
 
-    inline static int matriculados = 0; /* inline static faz com que o int seja criado uma vez só durante a execução do programa*/
-                                        /* matriculados vai ser usado somente para que cada pessoa tenha uma matricula unica ate o fim do programa*/
-    Aluno();
-    Aluno( std::string nome, std::string CPF );
-    ~Aluno() override;
+        inline static int quantidade_Alunos = 0; /*Inline pra ser criada somente uma vez durante a execução*/
 
-    int getMatricula ()     const; /* Const pois nenhum atributo é alterado.*/
-    int getTipo () const override; /* Const pois nenhum atributo é alterado. */
-                                   /* Override - Confere se a função sobrescreve uma virtual e da erro caso a assinatura esteja divergente*/
+        Aluno();
+        Aluno( std::string nome, std::string CPF );
+        ~Aluno() override;
 
-    void setMatricula();
+        std::string getMatricula ()     const; /* Const pois nenhum atributo é alterado.*/
+        int getTipo () const override; /* Const pois nenhum atributo é alterado. */
+                                    /* Override - Confere se a função sobrescreve uma virtual e da erro caso a assinatura esteja divergente*/
 
-    void escrevePessoa()       override; /* Override - Confere se a função sobrescreve uma virtual e da erro caso a assinatura esteja divergente*/
-    void ImprimePessoa() const override; /* Const pois nenhum atributo é alterado. */
-                                         /* Override - Confere se a função sobrescreve uma virtual e da erro caso a assinatura esteja divergente*/
+        void setMatricula(std::string matricula);
 
+        void escreveMatricula();
+        void escrevePessoa()       override; /* Override - Confere se a função sobrescreve uma virtual e da erro caso a assinatura esteja divergente*/
+        void ImprimePessoa() const override; /* Const pois nenhum atributo é alterado. */
+                                             /* Override - Confere se a função sobrescreve uma virtual e da erro caso a assinatura esteja divergente*/
+        void imprimeTipo() const override;
 };
 
 #endif
