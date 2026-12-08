@@ -38,8 +38,11 @@ class Data
         int getDia() const; /* Const pois nenhum atributo é alterado, por boas praticas. */
         int getMes() const; /* Const pois nenhum atributo é alterado, por boas praticas. */
         int getAno() const; /* Const pois nenhum atributo é alterado, por boas praticas. */
+        
 
         // Funções da classe
+
+        bool        checkMes(int mes);
 
         bool        dataValida();
         bool        dataValida( int dia, int mes, int ano );
@@ -55,7 +58,7 @@ class Data
         // Funções complementares
 
         static bool   eBisexto( int ano );  /* do tipo static bool pois ela nao depende de nenhum atributo da classe, apenas parametros */
-        bool       formataData( const char texto[], char formatado[] ); /* char texto[] é const para deixar claro de que ele nao é alterado pela função. */ 
+        static bool  formataData( const char texto[], char formatado[] ); /* char texto[] é const para deixar claro de que ele nao é alterado pela função. */ 
         bool         textToNum( const char data[] ); /* char data[] é const para deixar claro de que ela nao é alterada pela função. */
 
 };

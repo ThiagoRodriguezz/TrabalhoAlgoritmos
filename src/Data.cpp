@@ -1,8 +1,9 @@
-#include "Data.h"
-
 //Dependencias Necessarias
 
+#include "Data.h"
+
 #include <iostream>
+
 #include <string>
 #include <cctype>
 #include <cstring>
@@ -38,6 +39,15 @@
 
 // Setters
 
+/**
+ * @brief Define o dia da data.
+ *
+ * Verifica se o dia está entre 1 e 31. Caso seja válido,
+ * armazena o valor no atributo dia.
+ *
+ * @param dia Valor do dia.
+ * @return true se o dia for válido; false caso contrário.
+ */
 bool Data::setDia(int dia)
 {
     bool valido = false;
@@ -52,7 +62,15 @@ bool Data::setDia(int dia)
      
 }
 
-
+/**
+ * @brief Define o mês da data.
+ *
+ * Verifica se o mês está entre 1 e 12. Caso seja válido,
+ * armazena o valor no atributo mes.
+ *
+ * @param mes Valor do mês.
+ * @return true se o mês for válido; false caso contrário.
+ */
 bool Data::setMes(int mes)
 {
     bool valido = false;
@@ -67,12 +85,32 @@ bool Data::setMes(int mes)
 
 }
 
+/**
+ * @brief Define o ano da data.
+ *
+ * Armazena diretamente o valor informado no atributo ano,
+ * sem realizar validação.
+ *
+ * @param ano Valor do ano.
+ * @return Sempre retorna true.
+ */
 bool Data::setAno(int ano)
 {
     this->ano = ano;
     return true;
 }
 
+/**
+ * @brief Define a data completa.
+ *
+ * Valida os valores de dia, mês e ano por meio de dataValida().
+ * Caso sejam válidos, atualiza os três atributos do objeto.
+ *
+ * @param dia Dia da data.
+ * @param mes Mês da data.
+ * @param ano Ano da data.
+ * @return true se a data for válida; false caso contrário.
+ */
 bool Data::setData( int dia, int mes, int ano )
 {
 
@@ -89,22 +127,51 @@ bool Data::setData( int dia, int mes, int ano )
 
 // Getters
 
+/**
+ * @brief Retorna o dia da data.
+ *
+ * @return Valor armazenado no atributo dia.
+ */
 int Data::getDia() const
 {
     return this->dia;
 }
 
+/**
+ * @brief Retorna o mês da data.
+ *
+ * @return Valor armazenado no atributo mes.
+ */
 int Data::getMes() const
 {
     return this->mes;
 }
 
+/**
+ * @brief Retorna o ano da data.
+ *
+ * @return Valor armazenado no atributo ano.
+ */
 int Data::getAno() const
 {
     return this->ano;
 }
 
 // Funções da Classe
+
+/**
+ * @brief Verifica se o mês informado corresponde ao mês da data.
+ *
+ * Compara o mês recebido como parâmetro com o valor armazenado
+ * no atributo mes.
+ *
+ * @param mes Mês utilizado na comparação.
+ * @return true se os meses forem iguais; false caso contrário.
+ */
+bool Data::checkMes(int mes)
+{
+    return ( mes == this->mes );
+}
 
 /**
  * @brief Verifica se a data armazenada no objeto é válida.

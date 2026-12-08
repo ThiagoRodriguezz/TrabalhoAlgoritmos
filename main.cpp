@@ -8,6 +8,7 @@
 
 int main ()
 {
+    /************************************************************************************************************/
 
     #ifdef _WIN32                   /* O locale nao costuma funcionar na minha maquina. */
     SetConsoleOutputCP(CP_UTF8);    
@@ -18,6 +19,16 @@ int main ()
     /* Caso seu sistema operacional seja linux, use: */
 
     // std::locale::global(std::locale(""));
+    
+    /************************************************************************************************************/
+
+    /* Para compilar o programa digite no terminal:
+    *
+    * g++ main.cpp src/*.cpp -o ex.exe
+    * ./ex
+    */
+
+
 
     Agenda a;
     a.menu();

@@ -12,10 +12,11 @@
 class Pessoa
 {
     private:
+
         std::string nome;
         std::string CPF;
         Data nascimento;
-       
+
     public:
 
 
@@ -28,7 +29,7 @@ class Pessoa
 
         void setNome ( const std::string &nome ); /* Const para deixar claro que nome não é alterado pela função*/
         void setCPF ( const std::string &CPF );   /* Const para deixar claro que CPF não é alterado pela função*/
-        bool setNascimento ( int dia, int mes, int ano );
+        void setNascimento ( int dia, int mes, int ano );
 
         // Getters
 
@@ -42,6 +43,8 @@ class Pessoa
 
         void ImprimeNome()           const; /* Const pois nenhum atributo é alterado, por boas praticas. */
         virtual void ImprimePessoa() const; /* Virtual pois as classes filhas podem alterar. Const pois nenhum atributo é alterado, por boas praticas. */
+        virtual void imprimeTipo()   const;
+        void ImprimeCPF()            const; /* Const pois nenhum atributo é alterado, por boas praticas. */
 
         void escreveNome();
         void escreveCPF();
@@ -52,62 +55,69 @@ class Pessoa
 
         static bool formataCPF( const std::string &CPF, std::string &formatado); /* Do tipo static int pois ela nao depende de nenhum atributo da classe, apenas parametros */
                                                                                  /* Pode ser usada por outras funções por meio de Pessoa::formataCPF() */
+
+        static int lerInteiro(const std::string &msg);
+
+
 };
 
 
 // Classe Professor e Classe aluno. Ambas herdando os atributos e metodos da Classe pessoa.
 
+// #PROFESSOR
 class Professor : public Pessoa
 {
 
     private:
-        std::string instituicao;
-        std::string materia;
+        std::string titulacao;
     public:
 
-    Professor();
-    ~Professor() override; /* Override - Confere se a função reescreve uma virtual e da erro se a assinatura for diferente*/
+        inline static int quantidade_Professores = 0;
 
-    std::string getInstituicao () const; /* Const pois nenhum atributo é alterado, por boas praticas. */
-    std::string getMateria ()     const; /* Const pois nenhum atributo é alterado, por boas praticas. */
-    int getTipo ()       const override; /* Const pois nenhum atributo é alterado. */
-                                         /* Override - Confere se a função reescreve uma virtual e da erro se a assinatura for diferente*/
+        Professor();
+        Professor(std::string nome, std::string CPF, std::string titulacao);
+        ~Professor() override; /* Override - Confere se a função sobrescreve uma virtual e da erro caso a assinatura esteja divergente*/
 
-    void setinstituicao(std::string instituicao);
-    void setMateria(std::string materia);
+        std::string getTitulacao ()   const; /* Const pois nenhum atributo é alterado, por boas praticas. */
+        int getTipo ()       const override; /* Const pois nenhum atributo é alterado. */
+                                             /* Override - Confere se a função sobrescreve uma virtual e da erro caso a assinatura esteja divergente*/
 
-    void escrevePessoa()       override; /* Override - Confere se a função reescreve uma virtual e da erro se a assinatura for diferente*/
-    void ImprimePessoa() const override; /* Const pois nenhum atributo é alterado. */
-                                         /* Override impoe que a função seja chamada conforme a assinatura da chamada da classe base*/
+        void escreveProfessor();
+        void setTitulacao(std::string titulacao);
+
+        void escrevePessoa()       override; /* Override - Confere se a função sobrescreve uma virtual e da erro caso a assinatura esteja divergente*/
+        void ImprimePessoa() const override; /* Const pois nenhum atributo é alterado. */
+                                            /* Override - Confere se a função sobrescreve uma virtual e da erro caso a assinatura esteja divergente*/
+        void imprimeTipo()   const override;
 };  
 
+// #ALUNO
 class Aluno : public Pessoa
 {
 
     private:
 
-        int matricula;
-        std::string curso;
-
+        std::string matricula;
+    
     public:
 
-    inline static int matriculados = 0; /* inline static faz com que o int seja criado uma vez só durante a execução do programa*/
-                                        /* matriculados vai ser usado somente para que cada pessoa tenha uma matricula unica ate o fim do programa*/
-    Aluno();
-    ~Aluno() override;
+        inline static int quantidade_Alunos = 0; /*Inline pra ser criada somente uma vez durante a execução*/
 
-    int getMatricula ()     const; /* Const pois nenhum atributo é alterado.*/
-    std::string getCurso () const; /* Const pois nenhum atributo é alterado.*/
-    int getTipo () const override; /* Const pois nenhum atributo é alterado. */
-                                   /* Override - Confere se a função reescreve uma virtual e da erro se a assinatura for diferente*/
+        Aluno();
+        Aluno( std::string nome, std::string CPF );
+        ~Aluno() override;
 
-    void setMatricula();
-    void setCurso(std::string curso);
+        std::string getMatricula ()     const; /* Const pois nenhum atributo é alterado.*/
+        int getTipo () const override; /* Const pois nenhum atributo é alterado. */
+                                    /* Override - Confere se a função sobrescreve uma virtual e da erro caso a assinatura esteja divergente*/
 
-    void escrevePessoa()       override; /* Override - Confere se a função reescreve uma virtual e da erro se a assinatura for diferente*/
-    void ImprimePessoa() const override; /* Const pois nenhum atributo é alterado. */
-                                         /* Override - Confere se a função reescreve uma virtual e da erro se a assinatura for diferente*/
+        void setMatricula(std::string matricula);
 
+        void escreveMatricula();
+        void escrevePessoa()       override; /* Override - Confere se a função sobrescreve uma virtual e da erro caso a assinatura esteja divergente*/
+        void ImprimePessoa() const override; /* Const pois nenhum atributo é alterado. */
+                                             /* Override - Confere se a função sobrescreve uma virtual e da erro caso a assinatura esteja divergente*/
+        void imprimeTipo() const override;
 };
 
 #endif

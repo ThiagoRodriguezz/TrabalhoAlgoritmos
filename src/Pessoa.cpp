@@ -1,7 +1,8 @@
-#include "Pessoa.h"
 
 
 // Dependencias Necessarias
+
+#include "Pessoa.h"
 
 #include <iostream>
 #include <string>
@@ -23,39 +24,83 @@ Pessoa::~Pessoa()
 
 // Setters
 
+/**
+ * @brief Define o nome da pessoa.
+ *
+ * Armazena o nome informado no atributo nome.
+ *
+ * @param nome Nome que será atribuído à pessoa.
+ */
 void Pessoa::setNome(const std::string &nome)
 {
     this->nome = nome;
 }
 
-
+/**
+ * @brief Define o CPF da pessoa.
+ *
+ * Armazena o CPF informado no atributo CPF.
+ *
+ * @param CPF CPF que será atribuído à pessoa.
+ */
 void Pessoa::setCPF(const std::string &CPF)
 {
     this->CPF = CPF;
 }
 
-bool Pessoa::setNascimento( int dia, int mes, int ano )
+/**
+ * @brief Define a data de nascimento da pessoa.
+ *
+ * Encaminha os valores informados para o método setData()
+ * do atributo nascimento.
+ *
+ * @param dia Dia de nascimento.
+ * @param mes Mês de nascimento.
+ * @param ano Ano de nascimento.
+ */
+void Pessoa::setNascimento( int dia, int mes, int ano )
 {
-    return this->nascimento.setData(dia, mes, ano);
+    this->nascimento.setData(dia, mes, ano);
 }
+
 
 // Getters
 
+/**
+ * @brief Retorna o nome da pessoa.
+ *
+ * @return Nome armazenado no objeto.
+ */
 std::string Pessoa::getNome() const
 {
     return this->nome;
 }
 
+/**
+ * @brief Retorna o CPF da pessoa.
+ *
+ * @return CPF armazenado no objeto.
+ */
 std::string Pessoa::getCPF() const
 {
     return this->CPF;
 }
 
+/**
+ * @brief Retorna a data de nascimento da pessoa.
+ *
+ * @return Objeto Data correspondente ao nascimento.
+ */
 Data Pessoa::getNascimento() const
 {
     return this->nascimento;
 }
 
+/**
+ * @brief Retorna o tipo da pessoa.
+ *
+ * @return Código que identifica uma pessoa como Pessoa.
+ */
 int Pessoa::getTipo() const
 {
     return TIPO_PESSOA;
@@ -93,9 +138,20 @@ void Pessoa::ImprimePessoa() const
 }
 
 /**
- * @brief Exibe os dados pessoais da pessoa.
+ * @brief Exibe o tipo da pessoa.
  *
- * Imprime o nome, CPF e data de nascimento do objeto.
+ * Imprime a identificação "Pessoa" na saída padrão.
+ */
+void Pessoa::imprimeTipo() const
+{
+    std::cout << "Pessoa";
+}
+
+/**
+ * @brief Solicita e armazena o nome da pessoa.
+ *
+ * Solicita o nome completo ao usuário e verifica se a entrada
+ * não está vazia. Caso esteja, solicita uma nova entrada.
  */
 void Pessoa::escreveNome()
 {
@@ -226,29 +282,55 @@ bool Pessoa::formataCPF(const std::string &texto, std::string &formatado)
     return false;
 }
 
-// CLASSE PROFESSOR 
+// #PROFESSOR 
 
 
 // Construtor
 
-Professor::Professor() : instituicao(""), materia("")
+Professor::Professor()
 {
+    quantidade_Professores++;
+}
+
+Professor::Professor(std::string nome, std::string CPF, std::string titulacao)
+{
+    setNome(nome);
+    setCPF(CPF);
+    setTitulacao(titulacao);
 }
 
 Professor::~Professor()
 {
+    quantidade_Professores--;
 }
 
-std::string Professor::getInstituicao () const
+/**
+ * @brief Define a titulação do professor.
+ *
+ * Armazena a titulação informada no atributo titulacao.
+ *
+ * @param titulacao Titulação que será atribuída ao professor.
+ */
+void Professor::setTitulacao(std::string titulacao)
 {
-    return this->instituicao;
+    this->titulacao = titulacao;
 }
 
-std::string Professor::getMateria () const
+/**
+ * @brief Retorna a titulação do professor.
+ *
+ * @return Titulação armazenada no objeto.
+ */
+std::string Professor::getTitulacao () const
 {
-    return this->materia;
+    return this->titulacao;
 }
 
+/**
+ * @brief Retorna o tipo do objeto.
+ *
+ * @return Código que identifica o objeto como Professor.
+ */
 int Professor::getTipo() const
 {
     return TIPO_PROFESSOR;
@@ -260,80 +342,114 @@ int Professor::getTipo() const
  * @brief Realiza a leitura dos dados de um professor.
  *
  * Executa a leitura dos dados pessoais herdados de Pessoa e
- * solicita ao usuário a instituição e a matéria lecionada.
+ * solicita ao usuário a titulação do professor.
  * Os valores informados são armazenados no objeto.
  */
 void Professor::escrevePessoa()
 {
 
-    std::string faculdade;
-    std::string materia;
+    std::string titulacao;
 
     Pessoa::escrevePessoa();
 
-    std::cout << "Instituição: ";
-    std::getline(std::cin, faculdade);
-    Professor::setinstituicao(faculdade);
+    int opcao = -1;
+    do 
+    {
+     
+        std::cout << "\n\t\tQual titulação?\n[1] - Especialista. [2] - Mestre. [3] - Doutor."<< std::endl;
+        opcao = Pessoa::lerInteiro("\nOpção: ");
 
-    std::cout << "Materia: ";
-    std::getline(std::cin, materia);
-    std::cout << std::endl;
-    Professor::setMateria(materia);
+        if ( opcao < 1 || opcao > 3 )
+        {
+            std::cout << "\nOpção invalida!\nInsira novamente.\n";
+        }
 
+    } while ( opcao < 1 || opcao > 3);
+
+    if ( opcao == 1 ) setTitulacao("Especialista");
+    if ( opcao == 2 ) setTitulacao("Mestre");
+    if ( opcao == 3 ) setTitulacao("Doutor");
 }
 
 /**
  * @brief Exibe os dados completos do professor.
  *
  * Imprime os dados pessoais herdados de Pessoa, além da
- * instituição e da matéria lecionada.
+ * titulação.
  */
 void Professor::ImprimePessoa() const
 {
 
     Pessoa::ImprimePessoa();
-    std::cout << "Instituição: " << getInstituicao() << std::endl; 
-    std::cout << "Materia: "     << getMateria()     << std::endl;
+    std::cout << "Titulação: " << getTitulacao() << std::endl; 
 
 }
 
-void Professor::setinstituicao(std::string instituicao)
+/**
+ * @brief Exibe o tipo do objeto.
+ *
+ * Imprime a identificação "Professor" na saída padrão.
+ */
+void Professor::imprimeTipo() const
 {
-    this->instituicao = instituicao;
+    std::cout << "Professor";
 }
 
-void Professor::setMateria(std::string materia)
-{
-    this->materia = materia;
-}
-
-
-// CLASSE Aluno
+// #ALUNO
 
 
 // Construtor
 
-Aluno::Aluno() : matricula(0)
+Aluno::Aluno()
 {
-    matriculados++;
+    quantidade_Alunos++;
+}
+
+Aluno::Aluno(std::string nome, std::string CPF)
+{
+    quantidade_Alunos++;
+    setNome(nome);
+    setCPF(CPF);
 }
 
 // Destrutor
 
 Aluno::~Aluno()
 {
+    quantidade_Alunos--;
 }
 
-int Aluno::getMatricula() const
+// Setters
+
+/**
+ * @brief Define a matrícula do aluno.
+ *
+ * Armazena a matrícula informada no atributo matricula.
+ *
+ * @param matricula Matrícula que será atribuída ao aluno.
+ */
+void Aluno::setMatricula(std::string matricula)
+{
+    this->matricula = matricula;
+}
+
+// Getters
+
+/**
+ * @brief Retorna a matrícula do aluno.
+ *
+ * @return Matrícula armazenada no objeto.
+ */
+std::string  Aluno::getMatricula() const
 {
     return this->matricula;
 }
 
-std::string Aluno::getCurso() const
-{
-    return this->curso;
-}
-
+/**
+ * @brief Retorna o tipo do objeto.
+ *
+ * @return Código que identifica o objeto como Aluno.
+ */
 int Aluno::getTipo() const
 {
     return TIPO_ALUNO;
@@ -341,16 +457,35 @@ int Aluno::getTipo() const
 
 // Metodos da Classe Aluno
 
-void Aluno::setMatricula()
+/**
+ * @brief Solicita e armazena a matrícula do aluno.
+ *
+ * Solicita uma matrícula ao usuário e verifica se ela possui
+ * entre 1 e 6 caracteres. Caso contrário, solicita novamente.
+ */
+void Aluno::escreveMatricula()
 {
-    this->matricula = matriculados;
-}
+    std::string matricula;
+    bool valido = false;
 
-void Aluno::setCurso(std::string curso)
-{
-    this->curso = curso;
-}
+    while(!valido) 
+    {
+        std::cout << "Matricula [6 caracteres]: ";
+        getline(std::cin, matricula);
 
+        if ( matricula.size() < 1 || matricula.size() > 6 )
+        {
+            std::cout << "\nErro: Insira no maximo 6 caracteres.\n" << std::endl; 
+        }
+        else
+        {
+            valido = true;
+        }
+    }
+
+
+    setMatricula(matricula);
+}
 
 /**
  * @brief Realiza a leitura dos dados de um aluno.
@@ -362,14 +497,8 @@ void Aluno::escrevePessoa()
 {
 
     Pessoa::escrevePessoa();
-
-    std::string Curso;
-    std::cout << "Curso: ";
-    std::getline(std::cin, curso);
-
-    setCurso(curso);
-    setMatricula(); /* Setada automaticamente de acordo com o numero de alunos cadastrados. O numero total nunca é decrementado. */
-                    /* Ou seja, cada pessoa recebe uma matricula unica. */
+    escreveMatricula(); 
+                    
 }
 
 /**
@@ -383,6 +512,68 @@ void Aluno::ImprimePessoa() const
 
     Pessoa::ImprimePessoa();
     std::cout << "Matricula: " << getMatricula() << std::endl; 
-    std::cout << "Curso: "     << getCurso()     << std::endl;
+
 
 }
+
+/**
+ * @brief Exibe o tipo do objeto.
+ *
+ * Imprime a identificação "Aluno" na saída padrão.
+ */
+void Aluno::imprimeTipo() const
+{
+    std::cout << "Aluno";
+}
+
+/**
+ * @brief Lê e valida um número inteiro informado pelo usuário.
+ *
+ * Aceita somente entradas compostas por dígitos numéricos,
+ * com comprimento entre 1 e 9 caracteres.
+ *
+ * @param msg Mensagem apresentada ao usuário antes da leitura.
+ *
+ * @return Valor inteiro correspondente à entrada validada.
+ */
+int Pessoa::lerInteiro(const std::string &msg)
+{
+
+    std::string linha;      /* Porque dessa função?:                                                      */
+    int valor = 0;          /* Como durante a criação do codigo eu escolhi pedir pro usuario digitar      */
+    bool valido = false;    /* um numero para selecionar uma opção, muita das vezes ficava um \n preso    */
+                            /* no buffer que o getLine acabava comendo, por consequencia: Strings vazias. */
+    while ( !valido )
+    {
+        std::cout << msg; // Imprime a mensagem passada pelo Usuario.
+        std::getline(std::cin, linha);
+
+        int tam = linha.size(); // devolve a quantidade de bytes da string
+        valido = ( tam >= 1 && tam <= 9 );  // tam <= 9 pra garantir que o numero digitado caiba dentro de um int
+
+        for ( int i = 0; i < tam && valido; i++ )
+        {
+            if (!std::isdigit(static_cast<unsigned char>(linha[i])))    /* isDigit checa se um char é digito ou nao entre 0 - 9. */
+                valido = false;                                         /* static_cast foi usado somente para deixar explicito a conversao */
+        }                                                               /* de um char ( linha[i] ) para um unsigned char, que é um caractere sem sinal */
+
+        if ( valido )
+        {
+            valor = 0;
+
+            for ( int i = 0; i < tam; i++ )
+            {
+                valor = valor * 10 + (linha[i] - '0');   /* Caso todos caracteres sejam numeros, essa parte da função */ 
+            }                                            /* vai passar de caractere em caractere convertendo em numero*/
+        }                                                /* e depois em unidade, dezena, centena e assim por diante   */
+        else
+        {
+                std::cout << "Digite apenas numeros." << std::endl; /* Mensagem de erro caso oq foi digitado tenha letras.*/
+        }
+
+    }
+
+    return valor; // Devolve o valor convertido
+}
+
+
